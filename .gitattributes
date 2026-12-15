@@ -1,0 +1,25 @@
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
+/.github export-ignore
+CHANGELOG.md export-ignore
+.styleci.yml export-ignore
+
+# Berkas biner: jangan pernah diubah akhir barisnya
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+
+# Sama dengan repo rujukan: statistik bahasa GitHub tidak menghitung CSS/JS
+*.css linguist-vendored
+*.scss linguist-vendored
+*.js linguist-vendored

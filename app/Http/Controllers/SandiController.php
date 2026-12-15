@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+
+/** Ganti sandi mandiri untuk akun staf (admin/superadmin dan sekre). */
+class SandiController extends Controller
+{
+    public function edit()
+    {
+        return view('admin.sandi');
+    }
+
+    public function update(Request $request)
+    {
+        $request->validate([
+            'sandi_lama' => ['required', 'current_password'],
+            'sandi_baru' => ['required', 'string', 'min:8', 'max:72', 'confirmed', 'different:sandi_lama'],
+        ], [
+            'sandi_lama.required' => 'Sandi lama wajib diisi.',
+            'sandi_lama.current_password' => 'Sandi lama salah.',
+            'sandi_baru.required' => 'Sandi baru wajib diisi.',
+            'sandi_baru.min' => 'Sandi baru minimal 8 karakter.',
+            'sandi_baru.max' => 'Sandi baru maksimal 72 karakter.',
+            'sandi_baru.confirmed' => 'Ulangi sandi baru tidak sama.',
+            'sandi_baru.different' => 'Sandi baru harus berbeda dari sandi lama.',
+        ]);
+
+        $user = $request->user();
+        $user->password = Hash::make($request->sandi_baru);
+        $user->save();
+
+        // Keluarkan sesi di perangkat lain; sesi sekarang diperbarui agar tetap masuk.
+        $request->session()->regenerate();
+        DB::table('sessions')->where('user_id', $user->id)->where('id', '!=', $request->session()->getId())->delete();
+
+        return redirect('/admin/sandi')->with('status', 'Sandi berhasil diganti. Gunakan sandi baru saat login berikutnya.');
+    }
+}
