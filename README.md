@@ -72,7 +72,7 @@ dengan rumus repo `substr(nim, 4, -3)`. `dpt.csv` berisi data pribadi: tidak iku
 - Staf (admin/sekre) mengganti sandi sendiri lewat menu **Ganti sandi** (`/admin/sandi`): sandi lama wajib benar, sandi baru
   minimal 8 karakter dan berbeda, 5 percobaan/menit, sesi di perangkat lain dikeluarkan. Mahasiswa tidak punya menu ini.
 - Lupa sandi staf / tambah akun: `php artisan musma:admin <NIM> --nama="..." [--role=sekre]`.
-- Data dummy (akun 999999999/999999998, Citra, Eka, calon contoh, akun video Raka) tidak dibuat otomatis lagi.
+- Data dummy (akun demo, calon contoh) tidak dibuat otomatis, dan seeder demo menolak berjalan di production.
   Untuk latihan/video saja: `php artisan db:seed --class=UserSeeder` lalu `php artisan db:seed --class=DemoSeeder`.
 
 ## Deploy ke server
@@ -82,8 +82,8 @@ dengan rumus repo `substr(nim, 4, -3)`. `dpt.csv` berisi data pribadi: tidak iku
 3. Unggah `database/seeders/data/dpt.csv` manual (tidak ikut git), lalu `php artisan db:seed --class=DptSeeder --force`.
 4. Buat akun staf (akun demo tidak dibuat di production). Sandi diketik tersembunyi, minimal 8 karakter:
    ```bash
-   php artisan musma:admin 900000001 --nama="Panitia Utama"
-   php artisan musma:admin 900000002 --nama="Sekretaris" --role=sekre
+   php artisan musma:admin <ID-ADMIN> --nama="Panitia Utama"
+   php artisan musma:admin <ID-SEKRE> --nama="Sekretaris" --role=sekre
    ```
    Perintah yang sama dengan NIM yang sudah ada = ganti sandi/peran. Pakai ID yang bukan NIM di DPT.
 

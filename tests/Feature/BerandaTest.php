@@ -144,4 +144,11 @@ class BerandaTest extends TestCase
         Carbon::setTestNow(Carbon::parse('2026-01-08 09:00:00', 'Asia/Makassar')); // voting ditutup
         $this->actingAs($siap)->get('/')->assertDontSee('id="kirim-suara"', false);
     }
+
+    public function test_seeder_akun_demo_menolak_production(): void
+    {
+        $this->app['env'] = 'production';
+        $this->expectException(\RuntimeException::class);
+        (new \Database\Seeders\UserSeeder())->run();
+    }
 }
