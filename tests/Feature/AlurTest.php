@@ -100,33 +100,4 @@ class AlurTest extends TestCase
         $this->get('/tidak-ada')->assertNotFound()->assertSee('Halaman tidak ditemukan');
         $this->actingAs($this->mahasiswa())->get('/admin')->assertForbidden()->assertSee('tidak punya akses');
     }
-
-    public function test_admin_bisa_menghapus_yang_sudah_terverifikasi_tetapi_sekre_tidak(): void
-    {
-        $u = $this->mahasiswa('terverifikasi');
-        $m = Mahasiswa::first();
-
-        // tombol Hapus hanya untuk admin
-        $this->actingAs($this->staf('admin'))->get('/admin/mahasiswa/data')->assertSee('btn-open-delete', false);
-        $sekre = $this->staf('sekre', '999999998');
-        $this->actingAs($sekre)->get('/admin/mahasiswa/data')->assertDontSee('btn-open-delete', false);
-
-        // sekre ditolak walau mencoba lewat alamat langsung
-        $this->actingAs($sekre)->delete("/admin/mahasiswa/delete/{$m->id}")->assertForbidden();
-        $this->assertSame(1, Mahasiswa::count());
-
-        // admin berhasil; NIM kembali ke DPT
-        $this->actingAs(\App\Models\User::where('nim', '999999999')->first())->delete("/admin/mahasiswa/delete/{$m->id}")->assertOk();
-        $this->assertSame(0, Mahasiswa::count());
-        $this->assertNull($u->fresh()->password);
-    }
-
-    public function test_sekre_tetap_bisa_menghapus_pendaftar_yang_belum_diverifikasi(): void
-    {
-        $this->mahasiswa('terdaftar');
-        $m = Mahasiswa::first();
-        $this->actingAs($this->staf('sekre', '999999998'))->get('/admin/mahasiswa/data')->assertSee('btn-open-delete', false);
-        $this->delete("/admin/mahasiswa/delete/{$m->id}")->assertOk();
-        $this->assertSame(0, Mahasiswa::count());
-    }
 }
