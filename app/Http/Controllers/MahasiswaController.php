@@ -16,8 +16,9 @@ class MahasiswaController extends Controller
     }
 
     /** Baris tabel (HTML) dimuat lewat AJAX; yang berstatus "terdaftar" tampil paling atas. */
-    public function data()
+    public function data(Request $request)
     {
+        $admin = $request->user()->hasRole('admin');
         $mahasiswa = Mahasiswa::with('user.prodi')->orderByRaw("CASE WHEN status = 'terdaftar' THEN 0 ELSE 1 END")->orderBy('id', 'DESC')->get();
         $no = 1;
         $hasil = '';
@@ -34,8 +35,12 @@ class MahasiswaController extends Controller
 
             $output .= '<td>'.($item->status == 'voted' ? 'Telah memilih' : 'Belum memilih').'</td><td>'.e($item->created_at).'</td>';
 
+            // Sudah terverifikasi tetapi belum memilih: hanya admin yang boleh menghapus.
+            $hapusTerverifikasi = $admin && $item->status === 'terverifikasi'
+                ? ' <button class="btn-open-delete garis" type="button" data-id="'.$item->id.'">Hapus</button>'
+                : '';
             $output .= $selesai
-                ? '<td><div class="tengah">&#10003;</div></td>'
+                ? '<td><div class="tengah">&#10003;'.$hapusTerverifikasi.'</div></td>'
                 : '<td><div class="tengah"><button class="btn-open-verif" type="button" data-id="'.$item->id.'">Verif</button> '
                     .'<button class="btn-open-delete garis" type="button" data-id="'.$item->id.'">Hapus</button></div></td>';
 
@@ -53,8 +58,11 @@ class MahasiswaController extends Controller
     }
 
     /** Hapus pendaftaran: password dikosongkan agar NIM bisa mendaftar ulang. */
-    public function destroy(Mahasiswa $mahasiswa)
+    public function destroy(Request $request, Mahasiswa $mahasiswa)
     {
+        abort_if($mahasiswa->status === 'terverifikasi' && ! $request->user()->hasRole('admin'), 403,
+            'Pendaftar yang sudah terverifikasi hanya bisa dihapus admin.');
+
         if ($mahasiswa->status === 'voted') {
             return response('Tidak bisa dihapus: mahasiswa ini sudah memilih. Reset suaranya dulu di menu Absen (admin).', 422);
         }
