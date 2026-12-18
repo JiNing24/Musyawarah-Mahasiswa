@@ -12,8 +12,6 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         $middleware->redirectUsersTo('/');
         $middleware->web(append: [\App\Http\Middleware\HeaderKeamanan::class]);
-        // Telegram tidak membawa token CSRF; webhook dijaga dengan rahasia di header.
-        $middleware->validateCsrfTokens(except: ['telegram/webhook']);
         // IP asli di belakang proxy: hanya dipercaya bila TRUSTED_PROXIES diisi.
         if ($proxies = env('TRUSTED_PROXIES')) {
             $middleware->trustProxies(at: $proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));

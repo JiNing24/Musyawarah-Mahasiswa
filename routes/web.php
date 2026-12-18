@@ -9,7 +9,6 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SandiController;
-use App\Http\Controllers\TelegramController;
 use Illuminate\Support\Facades\Route;
 
 // Rute mengikuti repo Pemira Teknik 2025.
@@ -29,7 +28,6 @@ Route::post('visi-misi', [MainController::class, 'misi'])->name('visimisi');
 
 // Bantuan lupa sandi / tidak bisa daftar: kontak Telegram superadmin.
 Route::view('bantuan', 'bantuan')->name('bantuan');
-Route::post('telegram/webhook', [TelegramController::class, 'webhook'])->name('telegram.webhook');
 
 Route::middleware(['auth'])->group(function () {
     Route::post('vote', [MainController::class, 'vote'])->middleware('throttle:vote')->name('vote');

@@ -12,13 +12,4 @@ return [
     // Voting ditegakkan di server pada POST /vote.
     'voting_mulai' => env('MUSMA_VOTING_MULAI', '2026-01-07 06:00:00'),
     'voting_tutup' => env('MUSMA_VOTING_TUTUP', '2026-01-07 18:00:00'),
-
-    // Bot Telegram bantuan lupa password. Kosongkan TELEGRAM_BOT_TOKEN untuk mematikan bot.
-    'telegram' => [
-        'token' => env('TELEGRAM_BOT_TOKEN'),
-        'secret' => env('TELEGRAM_WEBHOOK_SECRET'),
-        'bot' => env('TELEGRAM_BOT_USERNAME'),
-        // ID Telegram (angka) panitia yang boleh menekan tombol reset; pisahkan dengan koma.
-        'admin' => array_values(array_filter(array_map('intval', explode(',', (string) env('TELEGRAM_ADMIN_IDS', ''))))),
-    ],
 ];
