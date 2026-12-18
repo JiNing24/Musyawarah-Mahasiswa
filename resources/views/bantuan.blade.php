@@ -7,7 +7,8 @@
 @section('isi')
     @php $bot = config('musma.telegram.bot'); @endphp
     <h1>Hubungi Panitia</h1>
-    <div class="s">Untuk NIM yang sudah terdaftar (termasuk akun tahun lalu) tetapi lupa password</div>
+    <div class="s">Untuk NIM yang sudah mendaftar di web ini tetapi lupa password</div>
+    <div class="pesan ok" role="note">Akun Pemira tahun lalu tidak berlaku di web ini. Jika Anda belum mendaftar tahun ini, cukup <a href="{{ route('register') }}">daftar sekarang</a> dengan password baru.</div>
 
     <ol class="langkah-bantuan">
         <li>Tekan tombol di bawah untuk membuka chat Telegram {{ $bot ? 'bot bantuan' : 'panitia' }}.</li>

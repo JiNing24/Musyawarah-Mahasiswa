@@ -187,6 +187,8 @@ class SuperadminTest extends TestCase
         $this->get('/bantuan')->assertOk()
             ->assertSee('https://t.me/I_KOMANG_DHIKA_PRABASWARA', false)
             ->assertSee('@I_KOMANG_DHIKA_PRABASWARA');
+        $this->get('/bantuan')->assertDontSee('termasuk akun tahun lalu')
+            ->assertSee('Akun Pemira tahun lalu tidak berlaku di web ini');
         $this->get('/login')->assertSee(url('bantuan'), false);
         $this->get('/register')->assertSee(url('bantuan'), false);
     }

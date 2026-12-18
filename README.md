@@ -78,6 +78,9 @@ dengan rumus repo `substr(nim, 4, -3)`. `dpt.csv` berisi data pribadi: tidak iku
 - Staf (superadmin/admin/sekre) mengganti sandi sendiri lewat menu **Ganti sandi** (`/admin/sandi`): sandi lama wajib benar, sandi baru
   minimal 8 karakter dan berbeda, 5 percobaan/menit, sesi di perangkat lain dikeluarkan. Mahasiswa tidak punya menu ini.
 - Lupa sandi staf / tambah akun: `php artisan musma:admin <NIM> --nama="..." [--role=superadmin|admin|sekre]`.
+- Bersihkan pendaftaran demo/uji coba: `php artisan musma:reset-pendaftaran` (ketik `HAPUS` untuk konfirmasi).
+  Menghapus semua pendaftaran, suara, KTM, password, dan sesi pemilih; DPT, akun panitia, dan calon tetap.
+  Ditolak selama masa voting.
 - Data dummy (akun demo, calon contoh) tidak dibuat otomatis, dan seeder demo menolak berjalan di production.
   Untuk latihan/video saja: `php artisan db:seed --class=UserSeeder` lalu `php artisan db:seed --class=DemoSeeder`.
 
@@ -120,4 +123,4 @@ Isi di GitHub > Settings > Secrets and variables > Actions:
   isi `TRUSTED_PROXIES` agar batas per IP memakai IP asli.
 
 ## Tes
-`php artisan test` (113 tes: login/throttle, registrasi, vote, admin, calon, peran, countdown, bot Telegram).
+`php artisan test` (119 tes: login/throttle, registrasi, vote, admin, calon, peran, countdown, bot Telegram).
