@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Mahasiswa;
 use App\Models\Role_model;
 use App\Models\User;
+use App\Support\ResetSandi;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
 class MahasiswaController extends Controller
@@ -91,11 +91,9 @@ class MahasiswaController extends Controller
     public function resetSandi(Mahasiswa $mahasiswa)
     {
         $user = User::findOrFail($mahasiswa->user_id);
-        if ($user->hasRole('superadmin|admin|sekre')) {
+        if (! ResetSandi::keNim($user)) {
             return response('Akun panitia tidak bisa direset dari sini. Gunakan php artisan musma:admin di server.', 422);
         }
-        $user->password = Hash::make($user->nim);
-        $user->save();
 
         return response('Sandi NIM '.$user->nim.' sudah direset menjadi NIM. Minta mahasiswa login dengan NIM sebagai password.');
     }

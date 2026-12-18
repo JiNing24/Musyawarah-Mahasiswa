@@ -50,6 +50,8 @@ code { font-family: ui-monospace, Consolas, monospace; background: #f0e8e8; padd
 main { width: 100%; max-width: 1100px; margin: 0 auto; padding: 108px 1.2rem 3rem; flex: 1; }
 .kaki { background: #1a0505; color: #cdbdbd; font-size: .82rem; padding: 1.4rem 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .kaki a { color: #fff; }
+.kaki .kontak { text-align: right; line-height: 1.8; }
+@media (max-width: 640px) { .kaki .kontak { text-align: left; } }
 .kembali { margin-bottom: .4rem; font-size: .92rem; }
 .hint { color: var(--redup); font-size: .88rem; max-width: 70ch; }
 

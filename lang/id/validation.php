@@ -52,7 +52,7 @@ return [
         'role_id' => 'Peran',
         'register_nim' => 'NIM',
         'register_password' => 'Password',
-        'password_confirmation' => 'Konfirmasi password',
+        'password_confirmation' => 'Ketik ulang password',
         'file_url' => 'Foto KTM',
     ],
 ];

@@ -15,7 +15,7 @@
         </div>
         <div class="dua">
             <label>Password <input type="password" name="register_password" autocomplete="new-password" required></label>
-            <label>Konfirmasi <input type="password" name="password_confirmation" autocomplete="new-password" required></label>
+            <label>Ketik ulang password <input type="password" name="password_confirmation" autocomplete="new-password" required></label>
         </div>
         <label>Scan KTM/KRM/UKT <small style="font-weight:400;color:#999">(*Maks 2MB; JPG, PNG)</small>
             <input type="file" name="file_url" accept="image/jpeg,image/png,image/gif" data-pratinjau required>

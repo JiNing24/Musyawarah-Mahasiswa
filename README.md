@@ -93,6 +93,16 @@ dengan rumus repo `substr(nim, 4, -3)`. `dpt.csv` berisi data pribadi: tidak iku
    ```
    Perintah yang sama dengan NIM yang sudah ada = ganti sandi/peran. Pakai ID yang bukan NIM di DPT.
 
+## Bot Telegram lupa password (opsional)
+Mahasiswa mengirim screenshot/file KTM + NIM + nama ke bot; panitia menerima KTM dan data DPT dengan tombol
+**Reset ke NIM** / **Tolak**. Satu tekan langsung mereset dan memberi tahu mahasiswa. Akun panitia tidak bisa direset lewat bot.
+1. Buat bot di @BotFather (`/newbot`), simpan token (rahasia).
+2. `.env` server: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` (tanpa @), `TELEGRAM_WEBHOOK_SECRET`
+   (acak, minimal 16 karakter: `php -r 'echo bin2hex(random_bytes(24));'`), lalu `php artisan config:cache`.
+3. `php artisan musma:telegram pasang`, buka bot, kirim `/id`, isi angka itu ke `TELEGRAM_ADMIN_IDS`
+   (beberapa admin dipisah koma), lalu `php artisan config:cache`.
+4. `php artisan musma:telegram` (cek status), `php artisan musma:telegram hapus` (matikan bot).
+
 ## Deploy otomatis (GitHub Actions)
 Sama seperti repo rujukan: setiap push ke `main` menjalankan tes (`CI`), lalu `Deploy` lewat SSH (`appleboy/ssh-action`).
 Isi di GitHub > Settings > Secrets and variables > Actions:
@@ -110,4 +120,4 @@ Isi di GitHub > Settings > Secrets and variables > Actions:
   isi `TRUSTED_PROXIES` agar batas per IP memakai IP asli.
 
 ## Tes
-`php artisan test` (98 tes: login/throttle, registrasi, vote, admin, calon, peran, countdown).
+`php artisan test` (113 tes: login/throttle, registrasi, vote, admin, calon, peran, countdown, bot Telegram).

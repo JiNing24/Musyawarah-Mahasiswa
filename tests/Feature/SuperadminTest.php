@@ -191,8 +191,17 @@ class SuperadminTest extends TestCase
         $this->get('/register')->assertSee(url('bantuan'), false);
     }
 
-    public function test_kontak_footer_menyebut_gilang_pradipta(): void
+    public function test_kontak_footer_menyebut_gilang_pradipta_dan_lupa_password_di_bawahnya(): void
     {
-        $this->get('/')->assertSee('Gilang Pradipta')->assertSee('+62 877-5455-7532');
+        $this->get('/')->assertSee('Gilang Pradipta')->assertSee('+62 877-5455-7532')
+            ->assertSee('Kontak: Gilang Pradipta (+62 877-5455-7532)<br>', false)
+            ->assertSeeInOrder(['Gilang Pradipta', 'Lupa password?']);
+    }
+
+    public function test_register_memakai_kalimat_ketik_ulang_password(): void
+    {
+        $this->get('/register')->assertSee('Ketik ulang password')->assertDontSee('Konfirmasi');
+        $this->post('/register', ['register_nim' => '2023551005', 'register_password' => 'abcd', 'password_confirmation' => 'abce'])
+            ->assertSessionHasErrors(['password_confirmation' => 'Ketik ulang password tidak cocok']);
     }
 }

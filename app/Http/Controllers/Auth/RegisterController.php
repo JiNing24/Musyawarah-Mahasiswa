@@ -50,8 +50,8 @@ class RegisterController extends Controller
                 'register_password.required' => 'Password tidak boleh kosong',
                 'register_password.min' => 'Password minimal 4 karakter',
                 'register_password.max' => 'Password maksimal 30 karakter',
-                'password_confirmation.required' => 'Konfirmasi password tidak boleh kosong',
-                'password_confirmation.same' => 'Konfirmasi password tidak cocok',
+                'password_confirmation.required' => 'Ketik ulang password tidak boleh kosong',
+                'password_confirmation.same' => 'Ketik ulang password tidak cocok',
             ]
         );
 
