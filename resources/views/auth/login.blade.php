@@ -20,4 +20,5 @@
         <button type="submit">Masuk aplikasi</button>
     </form>
     <p class="tautan-bawah">Belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a></p>
+    <p class="tautan-bawah">Lupa password? <a href="{{ route('bantuan') }}">Hubungi panitia</a></p>
 @endsection

@@ -27,10 +27,18 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .catch(function (e) { alert(e.message); });
     }
+    function tampilkan(t) { if (t) { alert(t); } }
     tbody.addEventListener('click', function (e) {
-        var v = e.target.closest('.btn-open-verif'), h = e.target.closest('.btn-open-delete');
+        var v = e.target.closest('.btn-open-verif'), h = e.target.closest('.btn-open-delete'),
+            b = e.target.closest('.btn-batal-verif'), r = e.target.closest('.btn-reset-sandi');
         if (v && confirm('Verifikasi mahasiswa ini?')) { kirim('/admin/mahasiswa/verif/' + v.dataset.id, 'PUT').then(muat); }
         if (h && confirm('Hapus pendaftaran ini? Mahasiswa harus mendaftar ulang.')) { kirim('/admin/mahasiswa/delete/' + h.dataset.id, 'DELETE').then(muat); }
+        if (b && confirm('Batalkan verifikasi mahasiswa ini? Statusnya kembali "terdaftar" dan perlu diverifikasi ulang.')) {
+            kirim('/admin/mahasiswa/batal-verif/' + b.dataset.id, 'PUT').then(tampilkan).then(muat);
+        }
+        if (r && confirm('Reset sandi NIM ' + r.dataset.nim + ' menjadi NIM-nya sendiri? Pastikan pemilik akun sudah dicek identitasnya.')) {
+            kirim('/admin/mahasiswa/reset-sandi/' + r.dataset.id, 'PUT').then(tampilkan);
+        }
     });
     muat();
 });

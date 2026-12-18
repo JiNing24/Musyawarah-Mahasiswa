@@ -38,7 +38,8 @@ class AdminTest extends TestCase
         foreach (['admin' => '999999999', 'sekre' => '999999998'] as $role => $nim) {
             $u = $this->staf($role, $nim);
             foreach ($get as $p) {
-                $diharapkan = ($p === '/admin/role' && $role === 'sekre') ? 403 : 200; // peran: admin saja
+                // peran: admin saja; tambah calon: superadmin saja
+                $diharapkan = (($p === '/admin/role' && $role === 'sekre') || $p === '/admin/calon/create') ? 403 : 200;
                 $this->actingAs($u)->get($p)->assertStatus($diharapkan);
             }
         }
@@ -133,7 +134,7 @@ class AdminTest extends TestCase
 
     public function test_calon_tambah_ubah_hapus_dengan_foto(): void
     {
-        $admin = $this->staf();
+        $admin = $this->staf('superadmin', '900000001');
         $this->dpt('2021511001', 'Andi Pratama');
 
         $this->actingAs($admin)->post('/admin/calon/store', [
@@ -158,7 +159,7 @@ class AdminTest extends TestCase
 
     public function test_calon_dengan_nim_tak_dikenal_atau_berkas_bukan_gambar_ditolak(): void
     {
-        $this->actingAs($this->staf());
+        $this->actingAs($this->staf('superadmin', '900000001'));
         $dasar = ['nama_panggilan' => 'X', 'visi' => 'V', 'misi' => 'M', 'jenis_calon' => 'SMFT'];
         $this->post('/admin/calon/store', $dasar + ['nim' => '0000000000', 'photo_url' => UploadedFile::fake()->image('a.png')])->assertSessionHasErrors('nim');
         $this->dpt('2021511001');
@@ -223,7 +224,7 @@ class AdminTest extends TestCase
 
     public function test_pesan_validasi_calon_berbahasa_indonesia_bukan_kunci_mentah(): void
     {
-        $this->actingAs($this->staf());
+        $this->actingAs($this->staf('superadmin', '900000001'));
         $this->from('/admin/calon/create')->post('/admin/calon/store', [
             'nim' => '222222222', 'nama_panggilan' => '', 'visi' => 'V', 'misi' => 'M', 'jenis_calon' => 'X',
             'photo_url' => \Illuminate\Http\UploadedFile::fake()->create('a.pdf', 5, 'application/pdf'),

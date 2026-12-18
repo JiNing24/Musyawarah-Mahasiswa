@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
             Limit::perDay(1000)->by('cek-nim-hari|'.$r->ip()),
         ]);
         RateLimiter::for('ganti-sandi', fn (Request $r) => Limit::perMinute(5)->by('ganti-sandi|'.($r->user()?->id ?: $r->ip())));
-        RateLimiter::for('daftar', fn (Request $r) => Limit::perMinute(10)->by('daftar|'.$r->ip()));
+        RateLimiter::for('daftar', fn (Request $r) => Limit::perMinute(40)->by('daftar|'.$r->ip()));
         RateLimiter::for('vote', fn (Request $r) => Limit::perMinute(10)->by('vote|'.($r->user()?->id ?: $r->ip())));
     }
 }

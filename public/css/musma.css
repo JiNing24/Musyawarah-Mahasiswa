@@ -184,6 +184,9 @@ body.auth { background: #000; color: #eee; }
 .auth-kartu .btn, .auth-kartu button[type=submit] { width: 100%; padding: .8rem; margin-top: .5rem; text-transform: uppercase; }
 .auth-kartu .tautan-bawah { text-align: center; font-size: .76rem; color: #888; margin: .9rem 0 0; }
 .auth-kartu .tautan-bawah a { color: #7a0907; font-weight: 600; }
+.auth-kartu .langkah-bantuan { margin: .4rem 0 1.1rem; padding-left: 1.1rem; font-size: .82rem; line-height: 1.6; color: #333; }
+.auth-kartu .langkah-bantuan li { margin-bottom: .35rem; }
+.auth-kartu .kanan > .btn { display: block; width: 100%; text-align: center; overflow-wrap: anywhere; }
 .auth-kartu .pesan { box-shadow: none; font-size: .8rem; padding: .5rem .8rem; margin: 0 0 .8rem; }
 .auth-kartu .catatan { font-size: .78rem; padding: .5rem .8rem; }
 .pratinjau { margin: .2rem 0 0; border: 1px dashed #ccc; border-radius: 8px; padding: .5rem .7rem; }

@@ -6,6 +6,7 @@ use App\Models\Mahasiswa;
 use App\Models\Role_model;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
 class MahasiswaController extends Controller
@@ -15,29 +16,44 @@ class MahasiswaController extends Controller
         return view('admin/mahasiswa/index');
     }
 
-    /** Baris tabel (HTML) dimuat lewat AJAX; yang berstatus "terdaftar" tampil paling atas. */
+    /** Baris tabel (HTML) dimuat lewat AJAX; yang berstatus "terdaftar" tampil paling atas. Tombol mengikuti peran. */
     public function data()
     {
+        $superadmin = auth()->user()->hasRole('superadmin');
+        $bisaResetSandi = auth()->user()->hasRole('superadmin|admin');
         $mahasiswa = Mahasiswa::with('user.prodi')->orderByRaw("CASE WHEN status = 'terdaftar' THEN 0 ELSE 1 END")->orderBy('id', 'DESC')->get();
         $no = 1;
         $hasil = '';
         foreach ($mahasiswa as $item) {
             $selesai = in_array($item->status, ['terverifikasi', 'voted'], true);
+            // Superadmin tetap melihat dokumen pendaftar terverifikasi agar bisa memeriksa verifikasi yang keliru.
+            $tampilDokumen = ! $selesai || ($superadmin && $item->status === 'terverifikasi');
 
             $output = '<tr><td>'.$no++.'</td><td>'.e($item->user->name).'</td><td>'.e($item->user->nim).'</td><td>'
                 // nama prodi dari relasi (bukan daftar id tetap, yang salah setelah kode prodi 2026 ditambahkan)
                 .e($item->user->prodi->nama_prodi ?? 'Program Studi Tidak Diketahui').'</td>';
 
-            $output .= $selesai
-                ? '<td><div class="tengah">&#10003;</div></td>'
-                : '<td><a href="'.e($item->takeimage).'" target="_blank" rel="noopener"><img src="'.e($item->takeimage).'" alt="Dokumen '.e($item->user->nim).'" style="max-width:100px"></a></td>';
+            $output .= $tampilDokumen
+                ? '<td><a href="'.e($item->takeimage).'" target="_blank" rel="noopener"><img src="'.e($item->takeimage).'" alt="Dokumen '.e($item->user->nim).'" style="max-width:100px"></a></td>'
+                : '<td><div class="tengah">&#10003;</div></td>';
 
             $output .= '<td>'.($item->status == 'voted' ? 'Telah memilih' : 'Belum memilih').'</td><td>'.e($item->created_at).'</td>';
 
-            $output .= $selesai
-                ? '<td><div class="tengah">&#10003;</div></td>'
-                : '<td><div class="tengah"><button class="btn-open-verif" type="button" data-id="'.$item->id.'">Verif</button> '
-                    .'<button class="btn-open-delete garis" type="button" data-id="'.$item->id.'">Hapus</button></div></td>';
+            $tombol = [];
+            if ($item->status === 'terdaftar') {
+                $tombol[] = '<button class="btn-open-verif" type="button" data-id="'.$item->id.'">Verif</button>';
+                $tombol[] = '<button class="btn-open-delete garis" type="button" data-id="'.$item->id.'">Hapus</button>';
+            } elseif ($item->status === 'terverifikasi' && $superadmin) {
+                $tombol[] = '<span title="Sudah diverifikasi">&#10003;</span>';
+                $tombol[] = '<button class="btn-batal-verif garis" type="button" data-id="'.$item->id.'">Batal verif</button>';
+                $tombol[] = '<button class="btn-open-delete garis" type="button" data-id="'.$item->id.'">Hapus</button>';
+            } else {
+                $tombol[] = '<span title="Sudah diverifikasi">&#10003;</span>';
+            }
+            if ($bisaResetSandi) {
+                $tombol[] = '<button class="btn-reset-sandi garis" type="button" data-id="'.$item->id.'" data-nim="'.e($item->user->nim).'">Reset sandi</button>';
+            }
+            $output .= '<td><div class="tengah">'.implode(' ', $tombol).'</div></td>';
 
             $hasil .= $output.'</tr>';
         }
@@ -47,9 +63,41 @@ class MahasiswaController extends Controller
 
     public function verif(Request $request, Mahasiswa $mahasiswa)
     {
+        // Hanya pendaftar yang belum diverifikasi; mencegah status "voted" dikembalikan lalu memilih dua kali.
+        if ($mahasiswa->status !== 'terdaftar') {
+            return response('Mahasiswa ini sudah diverifikasi sebelumnya.', 422);
+        }
+
         $mahasiswa->status = 'terverifikasi';
         $mahasiswa->verified_at = date('Y-m-d');
         $mahasiswa->update();
+    }
+
+    /** Khusus superadmin: kembalikan pendaftar terverifikasi ke "terdaftar" (verifikasi keliru). */
+    public function batalVerif(Mahasiswa $mahasiswa)
+    {
+        if ($mahasiswa->status !== 'terverifikasi') {
+            return response('Hanya pendaftar terverifikasi yang belum memilih yang bisa dibatalkan verifikasinya.', 422);
+        }
+
+        $mahasiswa->status = 'terdaftar';
+        $mahasiswa->verified_at = null;
+        $mahasiswa->update();
+
+        return response('Verifikasi dibatalkan. Status kembali "terdaftar".');
+    }
+
+    /** Admin/superadmin: sandi pemilih yang lupa direset menjadi NIM-nya. */
+    public function resetSandi(Mahasiswa $mahasiswa)
+    {
+        $user = User::findOrFail($mahasiswa->user_id);
+        if ($user->hasRole('superadmin|admin|sekre')) {
+            return response('Akun panitia tidak bisa direset dari sini. Gunakan php artisan musma:admin di server.', 422);
+        }
+        $user->password = Hash::make($user->nim);
+        $user->save();
+
+        return response('Sandi NIM '.$user->nim.' sudah direset menjadi NIM. Minta mahasiswa login dengan NIM sebagai password.');
     }
 
     /** Hapus pendaftaran: password dikosongkan agar NIM bisa mendaftar ulang. */
@@ -57,6 +105,9 @@ class MahasiswaController extends Controller
     {
         if ($mahasiswa->status === 'voted') {
             return response('Tidak bisa dihapus: mahasiswa ini sudah memilih. Reset suaranya dulu di menu Absen (admin).', 422);
+        }
+        if ($mahasiswa->status === 'terverifikasi' && ! auth()->user()->hasRole('superadmin')) {
+            return response('Pendaftar terverifikasi hanya bisa dihapus oleh superadmin.', 403);
         }
 
         $user = User::find($mahasiswa->user_id);

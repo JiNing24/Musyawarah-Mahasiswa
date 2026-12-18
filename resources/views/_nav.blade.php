@@ -1,6 +1,6 @@
 @php
     $u = auth()->user();
-    $staf = $u && $u->hasRole('admin|sekre');
+    $staf = $u && $u->hasRole('superadmin|admin|sekre');
     $logo = '<img src="'.asset('img/logo-musma.png').'" alt="Logo Musyawarah Mahasiswa Fakultas Teknik Universitas Udayana">';
 @endphp
 <nav class="nav" aria-label="Menu utama">
@@ -17,7 +17,7 @@
         <a href="{{ url('admin/mahasiswa') }}">Mahasiswa</a>
         <a href="{{ url('admin/calon') }}">Calon</a>
         <a href="{{ url('admin/absen') }}">Absen</a>
-        @if ($u->hasRole('admin'))<a href="{{ url('admin/role') }}">Role</a>@endif
+        @if ($u->hasRole('superadmin|admin'))<a href="{{ url('admin/role') }}">Role</a>@endif
         <a href="{{ url('admin/sandi') }}">Ganti sandi</a>
     @endif
     @auth

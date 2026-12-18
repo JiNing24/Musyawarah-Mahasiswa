@@ -27,4 +27,5 @@
         <button type="submit">Daftar sekarang</button>
     </form>
     <p class="tautan-bawah">Sudah punya akun? <a href="{{ route('auth') }}">Login</a></p>
+    <p class="tautan-bawah">NIM sudah terdaftar tapi lupa password? <a href="{{ route('bantuan') }}">Hubungi panitia</a></p>
 @endsection

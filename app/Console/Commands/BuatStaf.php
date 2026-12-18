@@ -17,7 +17,7 @@ class BuatStaf extends Command
 {
     protected $signature = 'musma:admin {nim : NIM/ID akun staf (disarankan bukan NIM di DPT)}
                             {--nama= : Nama yang tampil di navbar}
-                            {--role=admin : admin atau sekre}';
+                            {--role=admin : superadmin, admin, atau sekre}';
 
     protected $description = 'Buat akun admin/sekre atau ganti sandinya (sandi diketik tersembunyi)';
 
@@ -31,8 +31,8 @@ class BuatStaf extends Command
 
             return self::FAILURE;
         }
-        if (! in_array($role, ['admin', 'sekre'], true)) {
-            $this->error('Role harus admin atau sekre.');
+        if (! in_array($role, ['superadmin', 'admin', 'sekre'], true)) {
+            $this->error('Role harus superadmin, admin, atau sekre.');
 
             return self::FAILURE;
         }

@@ -56,7 +56,7 @@ class AbsenController extends Controller
     /** Reset suara satu mahasiswa (hanya peran admin): suara dihapus dan status kembali "terverifikasi". */
     public function destroy($id)
     {
-        abort_unless(Auth::user()->hasRole('admin'), 403, 'Reset suara hanya untuk admin.');
+        abort_unless(Auth::user()->hasRole('superadmin|admin'), 403, 'Reset suara hanya untuk admin.');
 
         Suara::where('mahasiswa_id', $id)->delete();
 

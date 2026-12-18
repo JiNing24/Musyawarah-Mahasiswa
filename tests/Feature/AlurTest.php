@@ -62,14 +62,14 @@ class AlurTest extends TestCase
     public function test_hapus_calon_yang_sudah_punya_suara_ditolak_rapi(): void
     {
         [, $c] = $this->sudahVote();
-        $this->actingAs($this->staf())->from('/admin/calon')->delete("/admin/calon/delete/{$c->id}")
+        $this->actingAs($this->staf('superadmin', '900000001'))->from('/admin/calon')->delete("/admin/calon/delete/{$c->id}")
             ->assertRedirect('/admin/calon')->assertSessionHasErrors('calon');
         $this->assertSame(1, Calon::count());
     }
 
     public function test_dua_calon_nama_panggilan_sama_tidak_saling_menimpa_foto(): void
     {
-        $this->actingAs($this->staf());
+        $this->actingAs($this->staf('superadmin', '900000001'));
         $this->dpt('2021511001');
         $this->dpt('2021521002');
         foreach (['2021511001' => 'SMFT', '2021521002' => 'BPMFT'] as $nim => $jenis) {

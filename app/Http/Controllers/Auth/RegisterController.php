@@ -66,7 +66,7 @@ class RegisterController extends Controller
         }
 
         if (Mahasiswa::where('user_id', $user->id)->first()) {
-            throw ValidationException::withMessages(['register_nim' => ['NIM telah terdaftar']]);
+            throw ValidationException::withMessages(['register_nim' => ['NIM telah terdaftar. Lupa password? Buka halaman Bantuan di bawah formulir.']]);
         }
 
         // Kode prodi = digit ke-5 sampai ke-7 NIM.

@@ -43,11 +43,17 @@ DPT (tabel users: nim + nama, password kosong, diisi seeder)
   1–6 Januari 2026, voting 7 Januari 2026 06.00–18.00. Voting dipaksa di server; registrasi hanya tampil di popup
   Alur dan hitung mundur (tidak memblokir `/register`, seperti repo).
 - Login memakai **NIM**; dibatasi 5 percobaan/menit per kombinasi NIM + IP.
-- Peran: `admin`, `sekre` (seluruh area `/admin`; reset absen hanya admin), `mahasiswa`.
+- Peran: `superadmin`, `admin`, `sekre`, `mahasiswa`.
+  - `superadmin`: semua kuasa admin, ditambah tambah/ubah/hapus calon, batalkan verifikasi yang keliru,
+    dan hapus pendaftar terverifikasi. Hanya dibuat dari server (`php artisan musma:admin <NIM> --role=superadmin`).
+  - `admin`: verifikasi/hapus pendaftar baru, reset sandi pemilih menjadi NIM, reset absen, ubah peran.
+  - `sekre`: verifikasi/hapus pendaftar baru, lihat calon, absen, dan dashboard.
   Tabel `roles` / `model_has_roles` kompatibel dengan Spatie Permission (di sini memakai implementasi mini;
   boleh diganti `composer require spatie/laravel-permission`).
 - Suara disimpan di `suaras (mahasiswa_id, calon_id)` — **terhubung ke pemilih** seperti repositori (tidak rahasia).
 - Hapus pendaftar di admin: password dikosongkan dan peran dihapus sehingga NIM bisa mendaftar ulang.
+- Lupa password pemilih: halaman `/bantuan` berisi tautan Telegram panitia; admin menekan **Reset sandi** di menu
+  Mahasiswa sehingga password menjadi NIM.
 
 ## Menjalankan (Laragon, SQLite)
 ```bash
@@ -67,11 +73,11 @@ dengan rumus repo `substr(nim, 4, -3)`. `dpt.csv` berisi data pribadi: tidak iku
 
 ## Akun
 - `php artisan migrate:fresh --seed` hanya membuat peran, prodi, DPT (`data/dpt.csv`), dan akun staf dari
-  `database/seeders/data/staf.csv` (kolom `nim,nama,peran,sandi`; peran `admin` atau `sekre`). Kedua CSV tidak ikut git.
+  `database/seeders/data/staf.csv` (kolom `nim,nama,peran,sandi`; peran `superadmin`, `admin`, atau `sekre`). Kedua CSV tidak ikut git.
 - Daftar akun staf dan sandi awalnya ada di `akun-staf-musma.xlsx` (rahasia, tidak ikut git).
-- Staf (admin/sekre) mengganti sandi sendiri lewat menu **Ganti sandi** (`/admin/sandi`): sandi lama wajib benar, sandi baru
+- Staf (superadmin/admin/sekre) mengganti sandi sendiri lewat menu **Ganti sandi** (`/admin/sandi`): sandi lama wajib benar, sandi baru
   minimal 8 karakter dan berbeda, 5 percobaan/menit, sesi di perangkat lain dikeluarkan. Mahasiswa tidak punya menu ini.
-- Lupa sandi staf / tambah akun: `php artisan musma:admin <NIM> --nama="..." [--role=sekre]`.
+- Lupa sandi staf / tambah akun: `php artisan musma:admin <NIM> --nama="..." [--role=superadmin|admin|sekre]`.
 - Data dummy (akun demo, calon contoh) tidak dibuat otomatis, dan seeder demo menolak berjalan di production.
   Untuk latihan/video saja: `php artisan db:seed --class=UserSeeder` lalu `php artisan db:seed --class=DemoSeeder`.
 
@@ -96,12 +102,12 @@ Isi di GitHub > Settings > Secrets and variables > Actions:
 ## Keamanan
 - Pilihan vote divalidasi server: harus tepat 1 calon SMFT dan 1 calon BPMFT yang ada (form yang diubah lewat Inspect ditolak).
 - Jumlah suara (`/chart`, dashboard) dan pencarian DPT (`/calon/fetch`, hanya NIM persis) khusus panitia.
-- Ubah peran khusus admin; admin tidak bisa mengubah perannya sendiri.
+- Ubah peran khusus admin/superadmin; tidak bisa mengubah peran sendiri, dan peran superadmin tidak bisa diberikan lewat web.
 - Batas laju: login 5 gagal/menit per NIM+IP dan 30 gagal/menit per IP; cek nama NIM 60/menit dan 1000/hari per IP;
-  daftar 10/menit per IP; vote 10/menit per akun.
+  daftar 40/menit per IP; vote 10/menit per akun.
 - Header keamanan (X-Frame-Options, nosniff, Referrer-Policy, HSTS di HTTPS).
 - Production: `APP_DEBUG=false`, HTTPS, dan `SESSION_SECURE_COOKIE=true` di `.env`. Bila di belakang proxy/Cloudflare,
   isi `TRUSTED_PROXIES` agar batas per IP memakai IP asli.
 
 ## Tes
-`php artisan test` (81 tes: login/throttle, registrasi, vote, admin, calon, peran, countdown).
+`php artisan test` (98 tes: login/throttle, registrasi, vote, admin, calon, peran, countdown).

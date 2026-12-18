@@ -108,6 +108,14 @@ class KeamananTest extends TestCase
         $this->assertTrue($adminUser->fresh()->hasRole('admin'));
     }
 
+    public function test_daftar_dibatasi_40_per_menit_per_ip_agar_wifi_kampus_tidak_tertahan(): void
+    {
+        for ($i = 1; $i <= 40; $i++) {
+            $this->post('/register', [])->assertStatus(302);
+        }
+        $this->post('/register', [])->assertStatus(429);
+    }
+
     public function test_header_keamanan_terpasang(): void
     {
         $this->get('/')->assertHeader('X-Frame-Options', 'DENY')

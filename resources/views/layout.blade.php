@@ -28,7 +28,7 @@
 
     <footer class="kaki" id="kontak">
         <span>Musyawarah Mahasiswa &middot; Fakultas Teknik Universitas Udayana</span>
-        <span>Kontak: +62 877-5455-7532 </span>
+        <span>Kontak: Gilang Pradipta (+62 877-5455-7532) &middot; <a href="{{ route('bantuan') }}">Lupa password?</a></span>
     </footer>
     @yield('skrip')
 </body>

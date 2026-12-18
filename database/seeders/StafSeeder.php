@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 /**
- * Membuat akun staf dari database/seeders/data/staf.csv (kolom: nim,nama,peran,sandi; peran admin|sekre).
+ * Membuat akun staf dari database/seeders/data/staf.csv (kolom: nim,nama,peran,sandi; peran superadmin|admin|sekre).
  * Berkas berisi sandi asli: tidak ikut git. Akun yang sudah ada tidak diubah sandinya
  * (ganti sandi pakai: php artisan musma:admin <nim>).
  */
@@ -32,7 +32,7 @@ class StafSeeder extends Seeder
         $dibuat = 0;
         while (($r = fgetcsv($fh)) !== false) {
             [$nim, $nama, $peran, $sandi] = array_map('trim', array_pad($r, 4, ''));
-            if (! preg_match('/^\d{5,12}$/', $nim) || ! in_array($peran, ['admin', 'sekre'], true) || mb_strlen($sandi) < 8) {
+            if (! preg_match('/^\d{5,12}$/', $nim) || ! in_array($peran, ['superadmin', 'admin', 'sekre'], true) || mb_strlen($sandi) < 8) {
                 $this->command?->warn("Baris dilewati: {$nim}");
                 continue;
             }
