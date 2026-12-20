@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Dimatikan: KTM hanya boleh dibuka panitia lewat admin/mahasiswa/berkas/{id}, bukan /storage/{path}.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

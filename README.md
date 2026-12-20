@@ -113,4 +113,4 @@ Isi di GitHub > Settings > Secrets and variables > Actions:
   isi `TRUSTED_PROXIES` agar batas per IP memakai IP asli.
 
 ## Tes
-`php artisan test` (112 tes: login/throttle, registrasi, vote, admin, calon, peran, countdown).
+`php artisan test` (117 tes: login/throttle, registrasi, vote, admin, calon, peran, countdown, kebocoran suara).
