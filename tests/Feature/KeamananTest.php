@@ -116,6 +116,14 @@ class KeamananTest extends TestCase
         $this->post('/register', [])->assertStatus(429);
     }
 
+    public function test_css_dan_js_diberi_penanda_versi_agar_cache_browser_ikut_terbaru(): void
+    {
+        $v = filemtime(public_path('css/musma.css'));
+        $this->get('/')->assertSee('css/musma.css?v='.$v, false)->assertSee('js/ui.js?v=', false)->assertSee('js/hitung.js?v=', false);
+        $this->get('/login')->assertSee('css/musma.css?v='.$v, false)->assertSee('js/ui.js?v=', false);
+        $this->get('/halaman-yang-tidak-ada')->assertNotFound()->assertSee('css/musma.css?v='.$v, false);
+    }
+
     public function test_header_keamanan_terpasang(): void
     {
         $this->get('/')->assertHeader('X-Frame-Options', 'DENY')

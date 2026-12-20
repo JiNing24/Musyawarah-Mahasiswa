@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -16,6 +17,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // @aset('css/musma.css') -> /css/musma.css?v=<waktu ubah file>: browser otomatis mengambil versi baru setelah update.
+        Blade::directive('aset', fn (string $path) => "<?php echo e(asset($path).'?v='.@filemtime(public_path($path))); ?>");
+
         // Cek nama dari NIM (halaman daftar): cukup untuk mengetik, terlalu lambat untuk menyedot DPT.
         RateLimiter::for('cek-nim', fn (Request $r) => [
             Limit::perMinute(60)->by('cek-nim|'.$r->ip()),

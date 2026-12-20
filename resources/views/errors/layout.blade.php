@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('judul') — Musyawarah Mahasiswa FT Udayana</title>
-    <link rel="stylesheet" href="{{ asset('css/musma.css') }}">
+    <link rel="stylesheet" href="@aset('css/musma.css')">
 </head>
 <body class="halaman-error">
     <main class="kotak-error">

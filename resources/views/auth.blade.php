@@ -6,8 +6,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('judul', 'Musyawarah Mahasiswa') — Musyawarah Mahasiswa FT Udayana</title>
     <link rel="icon" href="{{ asset('img/logo-musma.png') }}">
-    <link rel="stylesheet" href="{{ asset('css/musma.css') }}">
-    <script src="{{ asset('js/ui.js') }}" defer></script>
+    <link rel="stylesheet" href="@aset('css/musma.css')">
+    <script src="@aset('js/ui.js')" defer></script>
 </head>
 <body class="auth">
     <div class="auth-latar">
