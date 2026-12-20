@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -30,6 +31,34 @@ class RegisterController extends Controller
         }
 
         return '';
+    }
+
+    /** Pendaftar yang ditolak panitia mengganti dokumennya; status kembali menunggu verifikasi. */
+    public function unggahUlang(Request $request)
+    {
+        $mahasiswa = Mahasiswa::where('user_id', $request->user()->id)->first();
+        abort_unless($mahasiswa && $mahasiswa->ditolak, 403, 'Unggah ulang hanya untuk pendaftaran yang ditolak panitia.');
+
+        $request->validate(
+            ['file_url' => 'mimes:jpeg,jpg,png,gif|required|max:2000'],
+            [
+                'file_url.mimes' => 'Format file tidak didukung, silahkan masukan format gambar: jpeg, jpg, atau png',
+                'file_url.max' => 'Ukuran file tidak boleh lebih dari 2Mb',
+                'file_url.required' => 'Foto tidak boleh kosong',
+            ]
+        );
+
+        $gambar = $request->file('file_url');
+        $lama = $mahasiswa->file_url;
+        $mahasiswa->file_url = $gambar->storeAs('img/mahasiswa', Str::slug($request->user()->nim).'.'.$gambar->extension());
+        $mahasiswa->alasan_tolak = null;
+        $mahasiswa->ditolak_at = null;
+        $mahasiswa->save();
+        if ($lama && $lama !== $mahasiswa->file_url) {
+            Storage::delete($lama);
+        }
+
+        return redirect('/')->with('status', 'Dokumen baru terkirim. Tunggu verifikasi panitia.');
     }
 
     public function create(Request $request)

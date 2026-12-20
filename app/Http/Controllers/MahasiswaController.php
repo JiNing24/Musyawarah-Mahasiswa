@@ -21,7 +21,10 @@ class MahasiswaController extends Controller
     {
         $superadmin = auth()->user()->hasRole('superadmin');
         $bisaResetSandi = auth()->user()->hasRole('superadmin|admin');
-        $mahasiswa = Mahasiswa::with('user.prodi')->orderByRaw("CASE WHEN status = 'terdaftar' THEN 0 ELSE 1 END")->orderBy('id', 'DESC')->get();
+        // Urutan: belum dicek, lalu ditolak (menunggu unggah ulang), lalu sisanya.
+        $mahasiswa = Mahasiswa::with('user.prodi')
+            ->orderByRaw("CASE WHEN status = 'terdaftar' AND alasan_tolak IS NULL THEN 0 WHEN status = 'terdaftar' THEN 1 ELSE 2 END")
+            ->orderBy('id', 'DESC')->get();
         $no = 1;
         $hasil = '';
         foreach ($mahasiswa as $item) {
@@ -41,8 +44,17 @@ class MahasiswaController extends Controller
 
             $tombol = [];
             if ($item->status === 'terdaftar') {
+                if ($item->ditolak) {
+                    $tombol[] = '<span class="tanda-tolak">Ditolak: '.e($item->alasan_tolak).'</span>';
+                }
                 $tombol[] = '<button class="btn-open-verif" type="button" data-id="'.$item->id.'">Verif</button>';
-                $tombol[] = '<button class="btn-open-delete garis" type="button" data-id="'.$item->id.'">Hapus</button>';
+                if (! $item->ditolak) {
+                    $tombol[] = '<button class="btn-tolak garis" type="button" data-id="'.$item->id.'" data-nim="'.e($item->user->nim).'">Tolak</button>';
+                }
+                // Hapus pendaftaran (data ganda/iseng) hanya superadmin; panitia lain memakai Tolak.
+                if ($superadmin) {
+                    $tombol[] = '<button class="btn-open-delete garis" type="button" data-id="'.$item->id.'">Hapus</button>';
+                }
             } else {
                 $tombol[] = '<span class="tanda-ok">&#10003; '.($item->status === 'voted' ? 'Sudah memilih' : 'Terverifikasi').'</span>';
                 if ($item->status === 'terverifikasi' && $superadmin) {
@@ -70,7 +82,27 @@ class MahasiswaController extends Controller
 
         $mahasiswa->status = 'terverifikasi';
         $mahasiswa->verified_at = date('Y-m-d');
+        $mahasiswa->alasan_tolak = null;
+        $mahasiswa->ditolak_at = null;
         $mahasiswa->update();
+    }
+
+    /** Tolak pendaftaran dengan alasan; akun tetap ada, mahasiswa mengunggah ulang dokumen dari beranda. */
+    public function tolak(Request $request, Mahasiswa $mahasiswa)
+    {
+        $request->validate(
+            ['alasan' => ['required', 'string', 'max:200']],
+            ['alasan.required' => 'Pilih atau tulis alasan penolakan.', 'alasan.max' => 'Alasan maksimal 200 karakter.']
+        );
+        if ($mahasiswa->status !== 'terdaftar') {
+            return response('Hanya pendaftar yang belum diverifikasi yang bisa ditolak.', 422);
+        }
+
+        $mahasiswa->alasan_tolak = trim($request->input('alasan'));
+        $mahasiswa->ditolak_at = now();
+        $mahasiswa->update();
+
+        return response('Pendaftaran ditolak. Mahasiswa akan melihat alasannya saat login dan bisa mengunggah ulang dokumen.');
     }
 
     /** Khusus superadmin: kembalikan pendaftar terverifikasi ke "terdaftar" (verifikasi keliru). */

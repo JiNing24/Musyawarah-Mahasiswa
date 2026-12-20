@@ -47,8 +47,21 @@
         @else
             @if (! $mahasiswa)
                 <div class="notif"><span class="titik">&#9679;</span>Akun ini bukan akun pemilih.</div>
+            @elseif ($mahasiswa->ditolak)
+                <div class="notif tolak" role="alert"><span class="titik">&#9679;</span>Pendaftaran Anda ditolak panitia.
+                    <small>Alasan: <b>{{ $mahasiswa->alasan_tolak }}</b>. Unggah ulang foto KTM/KRM/UKT yang jelas di bawah ini, lalu tunggu verifikasi.</small>
+                    <form action="{{ url('unggah-ulang') }}" method="post" enctype="multipart/form-data" class="form">
+                        @csrf
+                        @error('file_url')<p class="galat-isian" role="alert">{{ $message }}</p>@enderror
+                        <label>Scan KTM/KRM/UKT <small>(Maks 2MB; JPG, PNG)</small>
+                            <input type="file" name="file_url" accept="image/jpeg,image/png,image/gif" required>
+                        </label>
+                        <div class="aksi aksi-form"><button type="submit">Kirim ulang dokumen</button></div>
+                    </form>
+                </div>
             @elseif ($mahasiswa->status === 'terdaftar')
-                <div class="notif"><span class="titik">&#9679;</span>Akun Anda sedang dalam proses verifikasi oleh panitia.</div>
+                <div class="notif"><span class="titik">&#9679;</span>Akun Anda sedang dalam proses verifikasi oleh panitia.
+                    @if (session('status'))<small>{{ session('status') }}</small>@endif</div>
             @elseif ($mahasiswa->status === 'terverifikasi')
                 <div class="notif gelap"><span class="titik">&#9679;</span>Akun Anda sudah terverifikasi.
                     <small>Pilih satu calon SMFT dan satu calon BPMFT, lalu kirim suara saat voting dibuka.</small></div>

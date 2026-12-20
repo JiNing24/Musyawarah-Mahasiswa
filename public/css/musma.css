@@ -210,6 +210,9 @@ body.auth { background: #000; color: #eee; }
 .notif.gelap { border-left-color: #000; }
 .notif .lencana { margin-left: .3rem; }
 .notif form { margin-top: .8rem; text-align: left; font-weight: 400; }
+.notif.tolak { border-left-color: var(--merah); background: #fff5f4; }
+.notif.tolak small b { color: var(--merah); }
+.galat-isian { margin: 0; color: var(--merah); font-size: .8rem; font-weight: 600; }
 .judul-jenis { display: flex; align-items: center; gap: .9rem; margin: 2.4rem 0 1.2rem; }
 .judul-jenis .tag { background: var(--merah-tua); color: #fff; font-size: .7rem; font-weight: 700; padding: .3rem .8rem; border-radius: 5px; }
 .judul-jenis h3 { margin: 0; font-size: 1.15rem; color: #222; text-transform: uppercase; }
@@ -280,6 +283,15 @@ button.kecil { padding: .3rem .8rem; font-size: .8rem; }
 .aksi > button, .aksi > .btn, .aksi form button { margin: 0; min-width: 6.5rem; padding: .45rem .95rem; font-size: .8rem; line-height: 1.2; white-space: nowrap; }
 .aksi.aksi-form { gap: .75rem; margin-top: .4rem; }
 .aksi.aksi-form > button, .aksi.aksi-form > .btn { padding: .65rem 1.3rem; font-size: .85rem; }
+.tanda-tolak { display: inline-flex; align-items: center; padding: .3rem .7rem; border-radius: 999px; background: #fdecea; color: #a10c08; font-size: .75rem; font-weight: 600; max-width: 100%; }
+dialog.dialog-tolak { border: 0; border-radius: 14px; padding: 1.4rem 1.5rem; width: min(28rem, calc(100% - 24px)); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); color: #222; }
+dialog.dialog-tolak::backdrop { background: rgba(0, 0, 0, .55); }
+dialog.dialog-tolak h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.pilihan-alasan { border: 0; padding: 0; margin: 1rem 0; display: grid; gap: .55rem; }
+.pilihan-alasan legend { font-weight: 700; font-size: .85rem; margin-bottom: .4rem; }
+.pilihan-alasan label { display: flex; align-items: center; gap: .55rem; font-weight: 500; font-size: .88rem; cursor: pointer; }
+@media (max-width: 480px) { dialog.dialog-tolak .aksi-form > button { flex: 1 1 100%; } }
+.pilihan-alasan input[type=radio] { width: 1.05rem; height: 1.05rem; accent-color: var(--merah-tua); margin: 0; }
 .tanda-ok { display: inline-flex; align-items: center; gap: .25rem; padding: .3rem .7rem; border-radius: 999px; background: #eaf6ec; color: #1e7b34; font-size: .75rem; font-weight: 600; white-space: nowrap; }
 
 /* Hitung mundur di hero (latar gelap) */

@@ -11,6 +11,14 @@ class Mahasiswa extends Model
 
     protected $fillable = ['user_id', 'status', 'verified_at'];
 
+    protected $casts = ['ditolak_at' => 'datetime'];
+
+    /** Ditolak = masih "terdaftar" tetapi punya alasan penolakan; menunggu unggah ulang dokumen. */
+    public function getDitolakAttribute(): bool
+    {
+        return $this->status === 'terdaftar' && $this->alasan_tolak !== null;
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -24,6 +32,7 @@ class Mahasiswa extends Model
     /** Berkas dokumen disimpan di disk privat; ditampilkan lewat rute admin (bukan /storage publik). */
     public function getTakeImageAttribute()
     {
-        return url('admin/mahasiswa/berkas/'.$this->id);
+        // ?v= berubah saat dokumen diunggah ulang, agar browser panitia tidak menampilkan gambar lama.
+        return url('admin/mahasiswa/berkas/'.$this->id).'?v='.optional($this->updated_at)->timestamp;
     }
 }

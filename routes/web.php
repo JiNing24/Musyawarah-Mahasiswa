@@ -51,6 +51,7 @@ Route::middleware(['auth', 'role:superadmin|admin|sekre'])->group(function () {
     Route::get('admin/mahasiswa/data', [MahasiswaController::class, 'data']);
     Route::get('admin/mahasiswa/berkas/{mahasiswa}', [MahasiswaController::class, 'berkas']);
     Route::put('admin/mahasiswa/verif/{mahasiswa:id}', [MahasiswaController::class, 'verif']);
+    Route::put('admin/mahasiswa/tolak/{mahasiswa:id}', [MahasiswaController::class, 'tolak']);
     Route::delete('admin/mahasiswa/delete/{mahasiswa:id}', [MahasiswaController::class, 'destroy']);
 
     Route::get('admin/absen', [AbsenController::class, 'index']);
@@ -63,7 +64,9 @@ Route::middleware(['auth', 'role:superadmin|admin'])->group(function () {
 });
 
 // Ganti sandi mandiri untuk pemilih (tidak wajib); dibatasi 5 percobaan/menit per akun.
+// Unggah ulang dokumen untuk pendaftar yang ditolak panitia.
 Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
+    Route::post('unggah-ulang', [RegisterController::class, 'unggahUlang'])->middleware('throttle:unggah-ulang');
     Route::get('ganti-sandi', [SandiController::class, 'edit']);
     Route::put('ganti-sandi', [SandiController::class, 'update'])->middleware('throttle:ganti-sandi');
 });
