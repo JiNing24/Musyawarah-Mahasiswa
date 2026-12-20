@@ -26,7 +26,7 @@ Route::post('login', [LoginController::class, 'login'])->name('login');
 
 Route::post('visi-misi', [MainController::class, 'misi'])->name('visimisi');
 
-// Bantuan lupa sandi / tidak bisa daftar: kontak Telegram superadmin.
+// Bantuan lupa sandi / tidak bisa daftar: Contact Person (WhatsApp).
 Route::view('bantuan', 'bantuan')->name('bantuan');
 
 Route::middleware(['auth'])->group(function () {
@@ -57,9 +57,15 @@ Route::middleware(['auth', 'role:superadmin|admin|sekre'])->group(function () {
     Route::delete('admin/absen/reset/{absen:id}', [AbsenController::class, 'destroy']);
 });
 
-// Reset sandi pemilih (menjadi NIM): admin dan superadmin.
+// Reset sandi pemilih (menjadi 0000): admin dan superadmin.
 Route::middleware(['auth', 'role:superadmin|admin'])->group(function () {
     Route::put('admin/mahasiswa/reset-sandi/{mahasiswa:id}', [MahasiswaController::class, 'resetSandi']);
+});
+
+// Ganti sandi mandiri untuk pemilih (tidak wajib); dibatasi 5 percobaan/menit per akun.
+Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
+    Route::get('ganti-sandi', [SandiController::class, 'edit']);
+    Route::put('ganti-sandi', [SandiController::class, 'update'])->middleware('throttle:ganti-sandi');
 });
 
 // Khusus superadmin: kelola calon dan batalkan verifikasi yang keliru.

@@ -7,16 +7,16 @@
 @section('isi')
     <h1>Hubungi Panitia</h1>
     <div class="s">Untuk NIM yang sudah mendaftar di web ini tetapi lupa password</div>
-    <div class="pesan ok" role="note">Akun Pemira tahun lalu tidak berlaku di web ini. Jika Anda belum mendaftar tahun ini, cukup <a href="{{ route('register') }}">daftar sekarang</a> dengan password baru.</div>
 
     <ol class="langkah-bantuan">
-        <li>Kirim pesan Telegram ke panitia dengan menekan tombol di bawah.</li>
+        <li>Tekan tombol <b>Contact Person</b> di bawah untuk chat WhatsApp dengan Gilang Pradipta.</li>
         <li>Tulis <b>NIM</b> dan <b>nama lengkap</b>, lalu lampirkan foto <b>KTM/KRM/UKT</b> Anda agar panitia bisa memastikan akun itu milik Anda.</li>
-        <li>Setelah dicek, panitia mereset password Anda menjadi <b>NIM Anda sendiri</b>.</li>
-        <li>Login dengan NIM sebagai username <b>dan</b> password.</li>
+        <li>Setelah dicek, panitia mereset password Anda dan memberi tahu <b>password sementara</b> lewat WhatsApp.</li>
+        <li>Login dengan NIM dan password sementara itu. Setelah masuk, sebaiknya ganti password di menu <b>Ganti sandi</b>.</li>
     </ol>
 
-    <a class="btn" href="https://t.me/I_KOMANG_DHIKA_PRABASWARA" target="_blank" rel="noopener">Chat Telegram @I_KOMANG_DHIKA_PRABASWARA</a>
+    @php $pesanWa = rawurlencode("Halo Kak Gilang, saya lupa password Pemira Teknik.\nNIM: \nNama lengkap: \n(foto KTM/KRM/UKT saya lampirkan)"); @endphp
+    <a class="btn" href="https://wa.me/6287754557532?text={{ $pesanWa }}" target="_blank" rel="noopener">Contact Person: Gilang Pradipta</a>
 
     <p class="tautan-bawah">Sudah ingat password? <a href="{{ route('auth') }}">Login</a></p>
     <p class="tautan-bawah">Belum pernah mendaftar? <a href="{{ route('register') }}">Daftar sekarang</a></p>

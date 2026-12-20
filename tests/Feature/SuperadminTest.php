@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Tests\Support\Dasar;
 use Tests\TestCase;
 
-/** Superadmin di atas admin: kelola calon, batalkan verifikasi; admin mereset sandi pemilih ke NIM. */
+/** Superadmin di atas admin: kelola calon, batalkan verifikasi; admin mereset sandi pemilih ke 0000. */
 class SuperadminTest extends TestCase
 {
     use RefreshDatabase, Dasar;
@@ -114,16 +114,16 @@ class SuperadminTest extends TestCase
             ->assertSee('btn-batal-verif', false)->assertSee('btn-reset-sandi', false);
     }
 
-    public function test_admin_mereset_sandi_pemilih_menjadi_nim(): void
+    public function test_admin_mereset_sandi_pemilih_menjadi_0000(): void
     {
         $u = $this->mahasiswa('terverifikasi', '2023551005');
         $m = Mahasiswa::first();
 
         $this->actingAs($this->staf('sekre', '999999998'))->put("/admin/mahasiswa/reset-sandi/{$m->id}")->assertForbidden();
-        $this->assertFalse(Auth::validate(['nim' => '2023551005', 'password' => '2023551005']));
+        $this->assertFalse(Auth::validate(['nim' => '2023551005', 'password' => '0000']));
 
         $this->actingAs($this->staf('admin'))->put("/admin/mahasiswa/reset-sandi/{$m->id}")->assertOk();
-        $this->assertTrue(Auth::validate(['nim' => '2023551005', 'password' => '2023551005']));
+        $this->assertTrue(Auth::validate(['nim' => '2023551005', 'password' => '0000']));
         $this->assertSame('terverifikasi', $m->fresh()->status);
         $this->assertSame($u->id, $m->fresh()->user_id);
     }
@@ -135,7 +135,7 @@ class SuperadminTest extends TestCase
         $m = Mahasiswa::first();
 
         $this->actingAs($this->staf('admin'))->put("/admin/mahasiswa/reset-sandi/{$m->id}")->assertStatus(422);
-        $this->assertFalse(Auth::validate(['nim' => '2023551005', 'password' => '2023551005']));
+        $this->assertFalse(Auth::validate(['nim' => '2023551005', 'password' => '0000']));
     }
 
     public function test_superadmin_juga_bisa_mereset_suara(): void
@@ -182,13 +182,15 @@ class SuperadminTest extends TestCase
         $this->assertTrue(\App\Models\User::where('nim', '900000001')->first()->hasRole('superadmin'));
     }
 
-    public function test_halaman_bantuan_berisi_tautan_telegram_dan_ditautkan_dari_login_dan_daftar(): void
+    public function test_halaman_bantuan_mengarah_ke_contact_person_gilang_dan_ditautkan_dari_login_dan_daftar(): void
     {
         $this->get('/bantuan')->assertOk()
-            ->assertSee('https://t.me/I_KOMANG_DHIKA_PRABASWARA', false)
-            ->assertSee('@I_KOMANG_DHIKA_PRABASWARA');
-        $this->get('/bantuan')->assertDontSee('termasuk akun tahun lalu')
-            ->assertSee('Akun Pemira tahun lalu tidak berlaku di web ini');
+            ->assertSee('https://wa.me/6287754557532', false)
+            ->assertSee('Contact Person')
+            ->assertSee('Gilang Pradipta')
+            ->assertDontSee('t.me/', false)
+            ->assertDontSee('I_KOMANG_DHIKA_PRABASWARA')
+            ->assertDontSee('tahun lalu');
         $this->get('/login')->assertSee(url('bantuan'), false);
         $this->get('/register')->assertSee(url('bantuan'), false);
     }

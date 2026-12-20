@@ -46,14 +46,14 @@ DPT (tabel users: nim + nama, password kosong, diisi seeder)
 - Peran: `superadmin`, `admin`, `sekre`, `mahasiswa`.
   - `superadmin`: semua kuasa admin, ditambah tambah/ubah/hapus calon, batalkan verifikasi yang keliru,
     dan hapus pendaftar terverifikasi. Hanya dibuat dari server (`php artisan musma:admin <NIM> --role=superadmin`).
-  - `admin`: verifikasi/hapus pendaftar baru, reset sandi pemilih menjadi NIM, reset absen, ubah peran.
+  - `admin`: verifikasi/hapus pendaftar baru, reset sandi pemilih menjadi 0000, reset absen, ubah peran.
   - `sekre`: verifikasi/hapus pendaftar baru, lihat calon, absen, dan dashboard.
   Tabel `roles` / `model_has_roles` kompatibel dengan Spatie Permission (di sini memakai implementasi mini;
   boleh diganti `composer require spatie/laravel-permission`).
 - Suara disimpan di `suaras (mahasiswa_id, calon_id)` — **terhubung ke pemilih** seperti repositori (tidak rahasia).
 - Hapus pendaftar di admin: password dikosongkan dan peran dihapus sehingga NIM bisa mendaftar ulang.
-- Lupa password pemilih: halaman `/bantuan` berisi tautan Telegram panitia; admin menekan **Reset sandi** di menu
-  Mahasiswa sehingga password menjadi NIM.
+- Lupa password pemilih: halaman `/bantuan` berisi tombol Contact Person (WhatsApp Gilang Pradipta); admin menekan **Reset sandi** di menu
+  Mahasiswa sehingga password menjadi `0000`. Pemilih boleh menggantinya di menu **Ganti sandi** (`/ganti-sandi`).
 
 ## Menjalankan (Laragon, SQLite)
 ```bash
@@ -113,4 +113,4 @@ Isi di GitHub > Settings > Secrets and variables > Actions:
   isi `TRUSTED_PROXIES` agar batas per IP memakai IP asli.
 
 ## Tes
-`php artisan test` (105 tes: login/throttle, registrasi, vote, admin, calon, peran, countdown).
+`php artisan test` (112 tes: login/throttle, registrasi, vote, admin, calon, peran, countdown).

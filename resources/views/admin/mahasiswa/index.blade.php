@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (b && confirm('Batalkan verifikasi mahasiswa ini? Statusnya kembali "terdaftar" dan perlu diverifikasi ulang.')) {
             kirim('/admin/mahasiswa/batal-verif/' + b.dataset.id, 'PUT').then(tampilkan).then(muat);
         }
-        if (r && confirm('Reset sandi NIM ' + r.dataset.nim + ' menjadi NIM-nya sendiri? Pastikan pemilik akun sudah dicek identitasnya.')) {
+        if (r && confirm('Reset sandi NIM ' + r.dataset.nim + ' menjadi 0000? Pastikan pemilik akun sudah dicek identitasnya.')) {
             kirim('/admin/mahasiswa/reset-sandi/' + r.dataset.id, 'PUT').then(tampilkan);
         }
     });

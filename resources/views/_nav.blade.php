@@ -10,7 +10,10 @@
         <a href="#tentang">Tentang</a>
         <a href="#evoting">Polling</a>
         <a href="#kontak">Kontak</a>
-        @if ($staf)<a href="{{ url('admin') }}">Admin</a>@endif
+        @if ($staf)<a href="{{ url('admin') }}">Admin</a>@elseif ($u)<a href="{{ url('ganti-sandi') }}">Ganti sandi</a>@endif
+    @elseif ($mode === 'pemilih')
+        <a href="{{ route('home') }}">Home</a>
+        <a href="{{ url('ganti-sandi') }}" class="aktif">Ganti sandi</a>
     @else
         <a href="{{ route('home') }}">Home</a>
         <a href="{{ url('admin') }}" class="aktif">Dashboard</a>

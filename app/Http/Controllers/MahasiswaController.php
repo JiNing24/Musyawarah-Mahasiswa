@@ -87,17 +87,17 @@ class MahasiswaController extends Controller
         return response('Verifikasi dibatalkan. Status kembali "terdaftar".');
     }
 
-    /** Admin/superadmin: sandi pemilih yang lupa direset menjadi NIM-nya. */
+    /** Admin/superadmin: sandi pemilih yang lupa direset menjadi 0000 (pemilih boleh menggantinya di menu Ganti sandi). */
     public function resetSandi(Mahasiswa $mahasiswa)
     {
         $user = User::findOrFail($mahasiswa->user_id);
         if ($user->hasRole('superadmin|admin|sekre')) {
             return response('Akun panitia tidak bisa direset dari sini. Gunakan php artisan musma:admin di server.', 422);
         }
-        $user->password = Hash::make($user->nim);
+        $user->password = Hash::make('0000');
         $user->save();
 
-        return response('Sandi NIM '.$user->nim.' sudah direset menjadi NIM. Minta mahasiswa login dengan NIM sebagai password.');
+        return response('Sandi NIM '.$user->nim.' sudah direset menjadi 0000. Beri tahu mahasiswa lewat WhatsApp, lalu sarankan mengganti sandi di menu Ganti sandi.');
     }
 
     /** Hapus pendaftaran: password dikosongkan agar NIM bisa mendaftar ulang. */
