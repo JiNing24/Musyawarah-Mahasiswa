@@ -14,7 +14,7 @@
         <label>Sandi baru (minimal 8 karakter) <input type="password" name="sandi_baru" autocomplete="new-password" minlength="8" maxlength="72" required></label>
         <label>Ulangi sandi baru <input type="password" name="sandi_baru_confirmation" autocomplete="new-password" minlength="8" maxlength="72" required></label>
         <p class="hint">Gunakan campuran huruf besar, huruf kecil, angka, dan simbol. Jangan pakai NIM, 0000, atau tanggal lahir.</p>
-        <div><button type="submit">Simpan sandi baru</button> <a class="btn garis" href="{{ $kembali }}">Batal</a></div>
+        <div class="aksi aksi-form"><button type="submit">Simpan sandi baru</button><a class="btn garis" href="{{ $kembali }}">Batal</a></div>
     </form>
 </div>
 @endsection

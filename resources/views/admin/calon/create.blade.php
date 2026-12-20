@@ -18,7 +18,7 @@
         </select>
     </label>
     <label>Foto (maks. 2 MB) <input type="file" name="photo_url" accept="image/*" @if(! isset($calon)) required @endif></label>
-    <div><button type="submit">Simpan</button> <a class="btn garis" href="{{ url('admin/calon') }}">Batal</a></div>
+    <div class="aksi aksi-form"><button type="submit">Simpan</button><a class="btn garis" href="{{ url('admin/calon') }}">Batal</a></div>
 </form>
 </div>
 @endsection

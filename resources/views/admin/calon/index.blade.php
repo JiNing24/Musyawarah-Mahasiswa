@@ -12,10 +12,10 @@
             <td>@if (\Illuminate\Support\Facades\Storage::disk('public')->exists($c->photo_url))<img src="{{ asset('storage/'.$c->photo_url) }}" alt="Foto {{ $c->nama_panggilan }}">@endif</td>
             <td>{{ $c->nama_panggilan }}</td><td>{{ $c->jenis_calon }}</td><td>{{ optional($c->user)->nim }}</td>
             @if ($kelola)
-            <td>
-                <a class="btn garis kecil" href="{{ url('admin/calon/edit/'.$c->id) }}">Ubah</a>
-                <form action="{{ url('admin/calon/delete/'.$c->id) }}" method="post" style="display:inline" onsubmit="return confirm('Hapus calon ini?')">@csrf @method('DELETE')<button class="garis kecil" type="submit">Hapus</button></form>
-            </td>
+            <td><div class="aksi">
+                <a class="btn garis" href="{{ url('admin/calon/edit/'.$c->id) }}">Ubah</a>
+                <form action="{{ url('admin/calon/delete/'.$c->id) }}" method="post" onsubmit="return confirm('Hapus calon ini?')">@csrf @method('DELETE')<button class="garis" type="submit">Hapus</button></form>
+            </div></td>
             @endif
         </tr>
     @empty

@@ -35,7 +35,7 @@ class MahasiswaController extends Controller
 
             $output .= $tampilDokumen
                 ? '<td><a href="'.e($item->takeimage).'" target="_blank" rel="noopener"><img src="'.e($item->takeimage).'" alt="Dokumen '.e($item->user->nim).'" style="max-width:100px"></a></td>'
-                : '<td><div class="tengah">&#10003;</div></td>';
+                : '<td><span class="tanda-ok">&#10003; Sudah dicek</span></td>';
 
             $output .= '<td>'.($item->status == 'voted' ? 'Telah memilih' : 'Belum memilih').'</td><td>'.e($item->created_at).'</td>';
 
@@ -43,17 +43,17 @@ class MahasiswaController extends Controller
             if ($item->status === 'terdaftar') {
                 $tombol[] = '<button class="btn-open-verif" type="button" data-id="'.$item->id.'">Verif</button>';
                 $tombol[] = '<button class="btn-open-delete garis" type="button" data-id="'.$item->id.'">Hapus</button>';
-            } elseif ($item->status === 'terverifikasi' && $superadmin) {
-                $tombol[] = '<span title="Sudah diverifikasi">&#10003;</span>';
-                $tombol[] = '<button class="btn-batal-verif garis" type="button" data-id="'.$item->id.'">Batal verif</button>';
-                $tombol[] = '<button class="btn-open-delete garis" type="button" data-id="'.$item->id.'">Hapus</button>';
             } else {
-                $tombol[] = '<span title="Sudah diverifikasi">&#10003;</span>';
+                $tombol[] = '<span class="tanda-ok">&#10003; '.($item->status === 'voted' ? 'Sudah memilih' : 'Terverifikasi').'</span>';
+                if ($item->status === 'terverifikasi' && $superadmin) {
+                    $tombol[] = '<button class="btn-batal-verif garis" type="button" data-id="'.$item->id.'">Batal verif</button>';
+                    $tombol[] = '<button class="btn-open-delete garis" type="button" data-id="'.$item->id.'">Hapus</button>';
+                }
             }
             if ($bisaResetSandi) {
                 $tombol[] = '<button class="btn-reset-sandi garis" type="button" data-id="'.$item->id.'" data-nim="'.e($item->user->nim).'">Reset sandi</button>';
             }
-            $output .= '<td><div class="tengah">'.implode(' ', $tombol).'</div></td>';
+            $output .= '<td><div class="aksi">'.implode('', $tombol).'</div></td>';
 
             $hasil .= $output.'</tr>';
         }

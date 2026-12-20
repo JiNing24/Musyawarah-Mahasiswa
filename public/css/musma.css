@@ -274,6 +274,14 @@ body.auth { background: #000; color: #eee; }
 .roleSelect { width: auto; }
 button.kecil { padding: .3rem .8rem; font-size: .8rem; }
 
+/* Deretan tombol aksi: jarak seragam, membungkus rapi di layar sempit */
+.aksi { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.aksi form { margin: 0; display: flex; }
+.aksi > button, .aksi > .btn, .aksi form button { margin: 0; min-width: 6.5rem; padding: .45rem .95rem; font-size: .8rem; line-height: 1.2; white-space: nowrap; }
+.aksi.aksi-form { gap: .75rem; margin-top: .4rem; }
+.aksi.aksi-form > button, .aksi.aksi-form > .btn { padding: .65rem 1.3rem; font-size: .85rem; }
+.tanda-ok { display: inline-flex; align-items: center; gap: .25rem; padding: .3rem .7rem; border-radius: 999px; background: #eaf6ec; color: #1e7b34; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+
 /* Hitung mundur di hero (latar gelap) */
 .hitung.hitung-gelap { background: transparent; box-shadow: none; padding: 0; max-width: 640px; margin: 1.8rem auto 0; text-align: center; color: #fff; }
 .hitung-gelap .hitung-label { font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; opacity: .9; margin-bottom: .6rem; }
@@ -318,6 +326,10 @@ button.kecil { padding: .3rem .8rem; font-size: .8rem; }
     .tabel:not(.tetap) td form { margin: 0; }
     .tabel:not(.tetap) td img { max-width: 96px; }
     .tabel:not(.tetap) td .tengah { justify-content: flex-start; text-align: left; }
+    .tabel:not(.tetap) td .aksi { flex: 1 1 0; min-width: 0; }
+    .tabel:not(.tetap) td .aksi > button, .tabel:not(.tetap) td .aksi > .btn, .tabel:not(.tetap) td .aksi form { flex: 1 1 7.5rem; }
+    .tabel:not(.tetap) td .aksi form button { width: 100%; }
+    .aksi.aksi-form > button, .aksi.aksi-form > .btn { flex: 1 1 9rem; }
     .tabel:not(.tetap) td button, .tabel:not(.tetap) td .tombol, .tabel:not(.tetap) td select { min-height: 40px; }
     .tabel.tetap { font-size: .82rem; }
     .tabel.tetap th, .tabel.tetap td { padding: .5rem .55rem; }

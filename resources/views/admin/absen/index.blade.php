@@ -10,7 +10,7 @@
             <td>{{ $a['nim'] }}</td><td>{{ $a['name'] }}</td><td>{{ $a['nama_prodi'] }}</td>
             <td>{{ $a['smft'] ?? '-' }}</td><td>{{ $a['bpmft'] ?? '-' }}</td><td>{{ $a['waktu_memilih'] }}</td>
             @if (auth()->user()->hasRole('superadmin|admin'))
-                <td><form action="{{ url('admin/absen/reset/'.$a['mahasiswa_id']) }}" method="post" onsubmit="return confirm('Reset suara mahasiswa ini?')">@csrf @method('DELETE')<button class="garis kecil" type="submit">Reset</button></form></td>
+                <td><div class="aksi"><form action="{{ url('admin/absen/reset/'.$a['mahasiswa_id']) }}" method="post" onsubmit="return confirm('Reset suara mahasiswa ini?')">@csrf @method('DELETE')<button class="garis" type="submit">Reset</button></form></div></td>
             @endif
         </tr>
     @empty

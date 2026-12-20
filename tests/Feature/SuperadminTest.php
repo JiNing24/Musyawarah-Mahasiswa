@@ -114,6 +114,21 @@ class SuperadminTest extends TestCase
             ->assertSee('btn-batal-verif', false)->assertSee('btn-reset-sandi', false);
     }
 
+    public function test_tombol_aksi_dibungkus_wadah_berjarak_dan_status_jelas(): void
+    {
+        $this->mahasiswa('terverifikasi', '2023551005');
+        $this->mahasiswa('voted', '2023551006');
+        $this->mahasiswa('terdaftar', '2023551007');
+        $this->calon();
+
+        $this->actingAs($this->staf('admin'))->get('/admin/mahasiswa/data')
+            ->assertSee('<div class="aksi">', false)
+            ->assertDontSee('class="tengah"', false)
+            ->assertSee('Terverifikasi')->assertSee('Sudah memilih');
+        $this->actingAs($this->staf('superadmin', '900000001'))->get('/admin/calon')
+            ->assertSee('class="aksi"', false);
+    }
+
     public function test_admin_mereset_sandi_pemilih_menjadi_0000(): void
     {
         $u = $this->mahasiswa('terverifikasi', '2023551005');
