@@ -19,6 +19,22 @@ class Mahasiswa extends Model
         return $this->status === 'terdaftar' && $this->alasan_tolak !== null;
     }
 
+    /** Impor NIM hanya memverifikasi pendaftar yang belum dicek dan tidak sedang ditolak. */
+    public function bisaDiverifikasiOtomatis(): bool
+    {
+        return $this->status === 'terdaftar' && $this->alasan_tolak === null;
+    }
+
+    /** Satu aturan untuk Verif satuan, verifikasi massal, dan impor NIM. */
+    public function tandaiTerverifikasi(): void
+    {
+        $this->status = 'terverifikasi';
+        $this->verified_at = date('Y-m-d');
+        $this->alasan_tolak = null;
+        $this->ditolak_at = null;
+        $this->save();
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);

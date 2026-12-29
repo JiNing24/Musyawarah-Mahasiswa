@@ -377,3 +377,24 @@ main > h1::after { content: ""; display: block; width: 92px; height: 30px; margi
     .hero .ukiran-sudut { animation: ukiran-masuk 1.2s ease-out both; }
     @keyframes ukiran-masuk { from { opacity: 0; } }
 }
+
+/* Otoritas superadmin di halaman Mahasiswa: impor NIM, ekspor, verifikasi massal */
+.alat-superadmin { margin: 0 0 1.1rem; padding: 1rem 1.1rem; border: 1px solid #f1d6d4; border-left: 4px solid var(--merah-tua); border-radius: 12px; background: #fffafa; }
+.alat-superadmin .aksi > button, .alat-superadmin .aksi > .btn { padding: .55rem 1.05rem; font-size: .85rem; text-decoration: none; }
+.alat-superadmin .hint { margin: .7rem 0 0; font-size: .82rem; }
+.tabel input.pilih-mhs { width: 1.15rem; height: 1.15rem; accent-color: var(--merah-tua); margin: 0; cursor: pointer; }
+dialog.dialog-impor { width: min(36rem, calc(100% - 24px)); }
+.dialog-impor [hidden] { display: none !important; }
+.pilih-berkas { display: grid; gap: .4rem; margin: 1rem 0 .4rem; font-weight: 600; font-size: .88rem; }
+.pilih-berkas input[type=file] { font-weight: 400; }
+.hasil-impor { margin: .9rem 0 .4rem; padding: .8rem .9rem; border-radius: 10px; background: #faf6f6; font-size: .86rem; max-height: 45vh; overflow: auto; }
+.hasil-impor details { padding: .3rem 0; border-bottom: 1px solid #efe3e3; }
+.hasil-impor details:last-child { border-bottom: 0; }
+.hasil-impor summary { cursor: pointer; font-weight: 600; }
+.hasil-impor details:first-child summary { color: #1e7b34; }
+.hasil-impor details.kosong summary { color: var(--redup); cursor: default; }
+.hasil-impor ul { margin: .4rem 0 .2rem; padding-left: 1.2rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+    .alat-superadmin .aksi > button, .alat-superadmin .aksi > .btn { flex: 1 1 100%; text-align: center; }
+    .tabel td[data-label="Pilih"]:empty { display: none; }
+}

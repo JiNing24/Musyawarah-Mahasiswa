@@ -7,6 +7,7 @@ use App\Http\Controllers\CalonController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MainController;
+use App\Http\Controllers\OtoritasSuperadminController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SandiController;
 use Illuminate\Support\Facades\Route;
@@ -79,6 +80,11 @@ Route::middleware(['auth', 'role:superadmin'])->group(function () {
     Route::put('admin/calon/update/{calon:id}', [CalonController::class, 'update']);
     Route::delete('admin/calon/delete/{calon:id}', [CalonController::class, 'destroy']);
     Route::put('admin/mahasiswa/batal-verif/{mahasiswa:id}', [MahasiswaController::class, 'batalVerif']);
+    // Otoritas superadmin: verifikasi tanpa bergantung pada admin, dan ekspor daftar pemilih.
+    Route::put('admin/mahasiswa/verif-massal', [OtoritasSuperadminController::class, 'massal']);
+    Route::post('admin/mahasiswa/impor', [OtoritasSuperadminController::class, 'imporPratinjau']);
+    Route::put('admin/mahasiswa/impor', [OtoritasSuperadminController::class, 'imporJalankan']);
+    Route::get('admin/mahasiswa/ekspor', [OtoritasSuperadminController::class, 'ekspor']);
 });
 
 // Ubah peran hanya admin/superadmin, agar sekre tidak bisa menaikkan diri menjadi admin.

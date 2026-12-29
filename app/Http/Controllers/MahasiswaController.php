@@ -32,7 +32,15 @@ class MahasiswaController extends Controller
             // Superadmin tetap melihat dokumen pendaftar terverifikasi agar bisa memeriksa verifikasi yang keliru.
             $tampilDokumen = ! $selesai || ($superadmin && $item->status === 'terverifikasi');
 
-            $output = '<tr><td>'.$no++.'</td><td>'.e($item->user->name).'</td><td>'.e($item->user->nim).'</td><td>'
+            // Kotak centang verifikasi massal: khusus superadmin, hanya di baris yang belum diverifikasi.
+            $pilih = '';
+            if ($superadmin) {
+                $pilih = $item->status === 'terdaftar'
+                    ? '<td><input type="checkbox" class="pilih-mhs" name="pilih[]" value="'.$item->id.'" data-ditolak="'.($item->ditolak ? 1 : 0).'" aria-label="Pilih NIM '.e($item->user->nim).'"></td>'
+                    : '<td></td>';
+            }
+
+            $output = '<tr>'.$pilih.'<td>'.$no++.'</td><td>'.e($item->user->name).'</td><td>'.e($item->user->nim).'</td><td>'
                 // nama prodi dari relasi (bukan daftar id tetap, yang salah setelah kode prodi 2026 ditambahkan)
                 .e($item->user->prodi->nama_prodi ?? 'Program Studi Tidak Diketahui').'</td>';
 
@@ -80,11 +88,7 @@ class MahasiswaController extends Controller
             return response('Mahasiswa ini sudah diverifikasi sebelumnya.', 422);
         }
 
-        $mahasiswa->status = 'terverifikasi';
-        $mahasiswa->verified_at = date('Y-m-d');
-        $mahasiswa->alasan_tolak = null;
-        $mahasiswa->ditolak_at = null;
-        $mahasiswa->update();
+        $mahasiswa->tandaiTerverifikasi();
     }
 
     /** Tolak pendaftaran dengan alasan; akun tetap ada, mahasiswa mengunggah ulang dokumen dari beranda. */

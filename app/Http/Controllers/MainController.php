@@ -18,7 +18,7 @@ class MainController extends Controller
         return \Carbon\CarbonImmutable::parse(config('musma.'.$kunci), config('app.timezone'));
     }
 
-    /** Kalimat jadwal voting, mis. "7 Januari 2026 pukul 06.00 - 18.00". */
+    /** Kalimat jadwal voting, mis. "5 Januari 2027 pukul 06.00 - 18.00". */
     public static function teksVoting(): string
     {
         $a = self::waktu('voting_mulai');
