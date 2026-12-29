@@ -241,6 +241,11 @@ body.auth { background: #000; color: #eee; }
 .calon .pilih input:checked + span { background: var(--merah-tua); color: #fff; }
 .calon .pilih input:checked + span::before { content: "\2713\00a0"; }
 .calon .pilih:has(input:focus-visible) { outline: 3px solid var(--merah); outline-offset: 3px; border-radius: 8px; }
+/* Foto calon berdesain (bingkai, lambang, dan nomor sudah ada di foto): tampil utuh, rasio 4:5, tanpa hiasan web */
+.bingkai.poster { height: auto; aspect-ratio: 4 / 5; border: 0; outline: 3px solid transparent; outline-offset: 3px; }
+.bingkai.poster::before, .bingkai.poster::after { display: none; }
+.bingkai.poster img { inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.bingkai.poster .nomor { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
 .calon:has(input:checked) .bingkai { outline-color: var(--merah-terang); box-shadow: 0 0 0 4px var(--merah), 0 12px 34px rgba(161, 12, 8, .4); }
 .bar-kirim { position: sticky; bottom: 0; margin-top: 2rem; padding: 1rem 0; text-align: center; background: linear-gradient(0deg, var(--latar) 65%, transparent); }
 .bar-kirim button { padding: .8rem 3rem; }

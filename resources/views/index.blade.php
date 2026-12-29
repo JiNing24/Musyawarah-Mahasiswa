@@ -81,7 +81,8 @@
             <div class="deret jenis-{{ $nama }}">
                 @forelse ($daftar as $i => $c)
                     <div class="calon">
-                        <div class="bingkai">
+                        {{-- Foto dari desainer sudah memuat bingkai, lambang, dan nomor: tampilkan utuh tanpa hiasan tambahan. --}}
+                        <div class="bingkai{{ $foto($c) ? ' poster' : '' }}">
                             <span class="nomor" aria-label="Nomor {{ $nomor($i) }}">{{ $nomor($i) }}</span>
                             @if ($foto($c))
                                 <img src="{{ $foto($c) }}" alt="Foto {{ $c->nama_panggilan }}">

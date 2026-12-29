@@ -151,4 +151,16 @@ class BerandaTest extends TestCase
         $this->expectException(\RuntimeException::class);
         (new \Database\Seeders\UserSeeder())->run();
     }
+
+    public function test_foto_calon_jadi_poster_utuh_tanpa_hiasan_tambahan(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $ada = $this->calon('SMFT', '2021511001', 'Andi');
+        \Illuminate\Support\Facades\Storage::disk('public')->put($ada->photo_url, 'x');
+        $this->calon('BPMFT', '2024571007', 'Gita')->update(['photo_url' => 'img/calon/belum-ada.png']);   // file fotonya belum ada
+
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertSame(1, substr_count($html, 'class="bingkai poster"'), 'Calon dengan foto tampil sebagai poster.');
+        $this->assertSame(1, substr_count($html, 'class="bingkai"'), 'Calon tanpa foto tetap memakai bingkai bawaan.');
+    }
 }
