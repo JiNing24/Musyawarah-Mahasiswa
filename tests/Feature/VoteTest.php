@@ -101,4 +101,35 @@ class VoteTest extends TestCase
         $this->assertSame('terverifikasi', Mahasiswa::first()->status);
         $this->assertSame(0, Suara::count());
     }
+
+    public function test_calon_boleh_memilih_calon_lain(): void
+    {
+        $u = $this->mahasiswa('terverifikasi', '2023551005');
+        $this->calon('SMFT', '2023551005', 'Budi');
+
+        $this->vote($u)->assertOk()->assertSee('Vote Disimpan, Terima kasih telah memilih');
+        $this->assertSame('voted', Mahasiswa::where('user_id', $u->id)->value('status'));
+    }
+
+    public function test_calon_tidak_bisa_memilih_dirinya_sendiri(): void
+    {
+        $u = $this->mahasiswa('terverifikasi', '2023551005');
+        $diri = $this->calon('BPMFT', '2023551005', 'Budi');
+
+        $this->vote($u, ['smft' => $this->s1->id, 'bpmft' => $diri->id])
+            ->assertOk()->assertSee('Vote Gagal, Anda tidak bisa memilih diri sendiri');
+
+        $this->assertSame('terverifikasi', Mahasiswa::where('user_id', $u->id)->value('status'));
+        $this->assertSame(0, Suara::count());
+    }
+
+    public function test_surat_suara_calon_menonaktifkan_pilihan_dirinya(): void
+    {
+        $u = $this->mahasiswa('terverifikasi', '2023551005');
+        $diri = $this->calon('SMFT', '2023551005', 'Budi');
+
+        $html = $this->actingAs($u)->get('/')->assertOk()->assertSee('Ini Anda')->getContent();
+        $this->assertMatchesRegularExpression('/<input type="radio" name="smft" value="'.$diri->id.'"[^>]*disabled/', $html);
+        $this->assertDoesNotMatchRegularExpression('/<input type="radio" name="smft" value="'.$this->s1->id.'"[^>]*disabled/', $html);
+    }
 }

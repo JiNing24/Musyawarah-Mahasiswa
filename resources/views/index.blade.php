@@ -28,8 +28,8 @@
         <h2 class="judul-bagian">Tentang Pemilihan</h2>
         <p class="sub-bagian">Mahasiswa Fakultas Teknik memilih dua pemimpin lewat e-voting. Satu suara menentukan arah masa depan Teknik.</p>
         <div class="dua-kartu">
-            <div><b>Ketua SMFT</b><p>Pemilihan langsung Ketua Senat Mahasiswa Fakultas Teknik (SMFT) sebagai lembaga eksekutif yang akan memimpin pergerakan dan kegiatan mahasiswa selama satu periode kedepan.</p></div>
-            <div><b>Ketua BPMFT</b><p>Pemilihan langsung Ketua Badan Perwakilan Mahasiswa Fakultas Teknik (BPMFT) sebagai lembaga legislatif yang memegang fungsi pengawasan, aspirasi, dan legislasi.</p></div>
+            <div><span class="lambang-jenis smft" aria-hidden="true"></span><b>Ketua SMFT</b><p>Pemilihan langsung Ketua Senat Mahasiswa Fakultas Teknik (SMFT) sebagai lembaga eksekutif yang akan memimpin pergerakan dan kegiatan mahasiswa selama satu periode kedepan.</p></div>
+            <div><span class="lambang-jenis bpmft" aria-hidden="true"></span><b>Ketua BPMFT</b><p>Pemilihan langsung Ketua Badan Perwakilan Mahasiswa Fakultas Teknik (BPMFT) sebagai lembaga legislatif yang memegang fungsi pengawasan, aspirasi, dan legislasi.</p></div>
         </div>
     </div>
 </section>
@@ -78,7 +78,7 @@
         <div style="text-align:left">
         @foreach (['SMFT' => [$smft, 'smft'], 'BPMFT' => [$bpmft, 'bpmft']] as $jenis => [$daftar, $nama])
             <div class="judul-jenis"><span class="tag">{{ $jenis }}</span><h3>Calon Ketua {{ $jenis }}</h3></div>
-            <div class="deret">
+            <div class="deret jenis-{{ $nama }}">
                 @forelse ($daftar as $i => $c)
                     <div class="calon">
                         <div class="bingkai">
@@ -91,7 +91,10 @@
                         </div>
                         <h4>{{ $c->nama_panggilan }}</h4>
                         <button type="button" class="garis kecil btn-visimisi" data-id="{{ $c->id }}" data-url="{{ route('visimisi') }}">Visi dan misi</button>
-                        @if ($bisaVote)
+                        @if ($bisaVote && $c->user_id === auth()->id())
+                            {{-- Calon tetap memilih, tetapi tidak untuk dirinya sendiri. --}}
+                            <label class="pilih diri" title="Anda tidak bisa memilih diri sendiri"><input type="radio" name="{{ $nama }}" value="{{ $c->id }}" disabled><span>Ini Anda</span></label>
+                        @elseif ($bisaVote)
                             <label class="pilih"><input type="radio" name="{{ $nama }}" value="{{ $c->id }}" data-pilih="{{ $nama }}"><span>Pilih No. {{ $nomor($i) }}</span></label>
                         @endif
                     </div>

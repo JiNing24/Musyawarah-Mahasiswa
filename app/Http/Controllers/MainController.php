@@ -104,6 +104,11 @@ class MainController extends Controller
             return 'Vote Gagal, Pilihan calon tidak valid';
         }
 
+        // Calon tetap punya hak pilih, tetapi tidak boleh memilih dirinya sendiri.
+        if (Calon::whereKey([$smft, $bpmft])->where('user_id', Auth::id())->exists()) {
+            return 'Vote Gagal, Anda tidak bisa memilih diri sendiri';
+        }
+
         try {
             return DB::transaction(function () use ($mahasiswa, $smft, $bpmft) {
                 // Baca ulang dengan kunci baris agar dua permintaan serentak tidak sama-sama lolos.
