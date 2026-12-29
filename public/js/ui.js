@@ -132,4 +132,26 @@
                 .catch(function (e) { daftar.textContent = e.message; });
         });
     }
+
+    // Isi halaman utama muncul perlahan saat di-scroll. Tanpa JavaScript, atau bila pengguna
+    // memilih "kurangi animasi" di perangkatnya, semua isi langsung tampil seperti biasa.
+    var target = document.querySelectorAll('#tentang .judul-bagian, #tentang .sub-bagian, .dua-kartu > div, #evoting .judul-bagian, #evoting .sub-bagian, #evoting .hitung, #evoting .notif, .judul-jenis, .deret > .calon, .kaki');
+    var hemat = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (target.length && 'IntersectionObserver' in window && !hemat) {
+        Array.prototype.forEach.call(target, function (el) {
+            el.classList.add('muncul');
+            // Kartu yang sederet muncul bergantian, kiri ke kanan.
+            var urutan = Array.prototype.indexOf.call(el.parentNode.children, el);
+            if (el.parentNode.classList.contains('deret') || el.parentNode.classList.contains('dua-kartu')) {
+                el.style.setProperty('--tunda', (urutan * 110) + 'ms');
+            }
+        });
+        document.documentElement.classList.add('muncul-aktif');
+        var pengamat = new IntersectionObserver(function (isi) {
+            isi.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('terlihat'); pengamat.unobserve(e.target); }
+            });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+        Array.prototype.forEach.call(target, function (el) { pengamat.observe(el); });
+    }
 })();

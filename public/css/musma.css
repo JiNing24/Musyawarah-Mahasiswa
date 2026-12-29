@@ -413,3 +413,8 @@ dialog.dialog-impor { width: min(36rem, calc(100% - 24px)); }
     .alat-superadmin .aksi > button, .alat-superadmin .aksi > .btn { flex: 1 1 100%; text-align: center; }
     .tabel td[data-label="Pilih"]:empty { display: none; }
 }
+
+/* Efek muncul saat scroll (diaktifkan oleh ui.js; tanpa JS semua isi langsung tampil) */
+.muncul-aktif .muncul { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--tunda, 0ms); }
+.muncul-aktif .muncul.terlihat { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .muncul-aktif .muncul { opacity: 1; transform: none; transition: none; } }
