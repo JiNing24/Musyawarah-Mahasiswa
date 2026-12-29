@@ -229,7 +229,7 @@ body.auth { background: #000; color: #eee; }
 .lambang-jenis.bpmft { background: var(--merah-tua); }
 .bingkai img, .bingkai svg { position: absolute; z-index: 1; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: cover; display: block; }
 .bingkai .nomor { position: absolute; left: 50%; transform: translateX(-50%); bottom: 10px; z-index: 4; font-size: 3rem; line-height: 1; font-weight: 700; color: transparent; -webkit-text-stroke: 1.5px var(--warna); }
-.calon h4 { margin: .8rem 0 0; font-size: .98rem; color: #222; }
+.calon h4 { margin: .8rem 0 .3rem; font-size: .98rem; line-height: 1.35; color: #222; min-height: 2.7em; display: flex; align-items: center; justify-content: center; text-wrap: balance; }
 .calon details { text-align: left; font-size: .8rem; margin-top: .3rem; }
 .calon details p { margin: .3rem 0; color: var(--redup); }
 .calon .pilih { display: block; position: relative; margin: .7rem auto 0; cursor: pointer; }
