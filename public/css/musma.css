@@ -104,7 +104,7 @@ form.sebaris select { width: auto; padding: .35rem .5rem; }
 /* ---------- Tabel ---------- */
 .tabel { width: 100%; border-collapse: collapse; margin: 0 0 1.4rem; font-size: .9rem; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 22px rgba(0, 0, 0, .06); }
 .tabel th { text-align: left; font-weight: 600; color: #fff; background: var(--merah-tua); padding: .6rem .8rem; }
-.tabel td { padding: .65rem .8rem; border-bottom: 1px solid #f1e9e9; vertical-align: top; }
+.tabel td { padding: .65rem .8rem; border-bottom: 1px solid #f1e9e9; vertical-align: middle; }
 .tabel tr:hover td { background: #fffafa; }
 .tabel .angka { text-align: right; font-variant-numeric: tabular-nums; }
 .tabel .jumlah td { font-weight: 700; border-top: 2px solid var(--merah-tua); }
@@ -418,3 +418,40 @@ dialog.dialog-impor { width: min(36rem, calc(100% - 24px)); }
 .muncul-aktif .muncul { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--tunda, 0ms); }
 .muncul-aktif .muncul.terlihat { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .muncul-aktif .muncul { opacity: 1; transform: none; transition: none; } }
+
+/* Tombol rekap verifikasi harian di halaman Mahasiswa */
+.ekspor-harian { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 0 0 1rem; }
+.ekspor-harian .btn { width: auto; padding: .5rem 1rem; font-size: .85rem; text-decoration: none; }
+.ekspor-harian .hint { margin: 0; font-size: .82rem; }
+@media (max-width: 640px) { .ekspor-harian .btn { width: 100%; text-align: center; } }
+
+/* Kerapian umum */
+.card > :last-child, .card > .tabel:last-child { margin-bottom: 0; }
+.card h3 { margin-top: 0; }
+@media (max-width: 480px) {
+    /* Tombol form (Simpan/Batal) bertumpuk penuh agar teks tidak terpotong */
+    .aksi.aksi-form > button, .aksi.aksi-form > .btn { flex: 1 1 100%; white-space: normal; }
+}
+@media (max-width: 640px) {
+    /* Tabel perolehan suara di HP: kolom nama lebih lega, bar persentase lebih ramping */
+    .tabel.tetap { table-layout: fixed; }
+    .tabel.tetap th:first-child, .tabel.tetap td:first-child { width: 52%; }
+    .tabel.tetap th:nth-child(2), .tabel.tetap td:nth-child(2) { width: 18%; }
+    .tabel.tetap th:last-child, .tabel.tetap td:last-child { width: 30%; }
+    .tabel.tetap .batang { min-width: 0; }
+    .tabel.tetap td, .tabel.tetap th { padding-left: .55rem; padding-right: .55rem; }
+}
+
+/* Judul kelompok prodi di tabel verifikasi */
+.tabel tr.grup-prodi td { background: #f7eeee; padding: .85rem 1rem .75rem; border-bottom: 1px solid #ecdcdc; }
+.tabel tr.grup-prodi:not(:first-child) td { border-top: 2px solid var(--merah-tua); }
+.tabel tr.grup-prodi:hover td { background: #f7eeee; }
+.tabel tr.grup-prodi b { color: var(--merah-tua); font-size: .98rem; margin-right: .8rem; }
+.tabel tr.grup-prodi span { color: #7d6f6f; font-size: .82rem; }
+@media (max-width: 640px) {
+    .tabel:not(.tetap) tr.grup-prodi { background: none; border: 0; box-shadow: none; padding: 0; margin: 1.4rem 0 .6rem; }
+    .tabel:not(.tetap) tr.grup-prodi:first-child { margin-top: .2rem; }
+    .tabel:not(.tetap) tr.grup-prodi td { display: block; background: none; border: 0; border-left: 4px solid var(--merah-tua); border-radius: 0; padding: .15rem 0 .15rem .75rem; }
+    .tabel tr.grup-prodi b { display: block; font-size: 1.05rem; margin: 0; }
+}
+.alat-superadmin .hint, .ekspor-harian .hint { max-width: none; }

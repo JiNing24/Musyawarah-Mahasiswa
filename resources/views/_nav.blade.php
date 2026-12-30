@@ -16,12 +16,13 @@
         <a href="{{ url('ganti-sandi') }}" class="aktif">Ganti sandi</a>
     @else
         <a href="{{ route('home') }}">Home</a>
-        <a href="{{ url('admin') }}" class="aktif">Dashboard</a>
-        <a href="{{ url('admin/mahasiswa') }}">Mahasiswa</a>
-        <a href="{{ url('admin/calon') }}">Calon</a>
-        <a href="{{ url('admin/absen') }}">Absen</a>
-        @if ($u->hasRole('superadmin|admin'))<a href="{{ url('admin/role') }}">Role</a>@endif
-        <a href="{{ url('admin/sandi') }}">Ganti sandi</a>
+        {{-- Menu yang sedang dibuka ditandai aktif. --}}
+        <a href="{{ url('admin') }}" @class(['aktif' => request()->is('admin')])>Dashboard</a>
+        <a href="{{ url('admin/mahasiswa') }}" @class(['aktif' => request()->is('admin/mahasiswa*')])>Mahasiswa</a>
+        <a href="{{ url('admin/calon') }}" @class(['aktif' => request()->is('admin/calon*')])>Calon</a>
+        <a href="{{ url('admin/absen') }}" @class(['aktif' => request()->is('admin/absen*')])>Absen</a>
+        @if ($u->hasRole('superadmin|admin'))<a href="{{ url('admin/role') }}" @class(['aktif' => request()->is('admin/role*')])>Role</a>@endif
+        <a href="{{ url('admin/sandi') }}" @class(['aktif' => request()->is('admin/sandi')])>Ganti sandi</a>
     @endif
     @auth
         <div class="akun">

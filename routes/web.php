@@ -50,6 +50,7 @@ Route::middleware(['auth', 'role:superadmin|admin|sekre'])->group(function () {
 
     Route::get('admin/mahasiswa', [MahasiswaController::class, 'index']);
     Route::get('admin/mahasiswa/data', [MahasiswaController::class, 'data']);
+    Route::get('admin/mahasiswa/ekspor-harian', [MahasiswaController::class, 'eksporHarian']);
     Route::get('admin/mahasiswa/berkas/{mahasiswa}', [MahasiswaController::class, 'berkas']);
     Route::put('admin/mahasiswa/verif/{mahasiswa:id}', [MahasiswaController::class, 'verif']);
     Route::put('admin/mahasiswa/tolak/{mahasiswa:id}', [MahasiswaController::class, 'tolak']);

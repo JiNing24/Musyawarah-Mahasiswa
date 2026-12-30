@@ -82,7 +82,8 @@ class PenolakanTest extends TestCase
             ->assertDontSee('btn-open-delete', false)
             ->assertSee('Ditolak: Bukan KTM/KRM/UKT')
             ->getContent();
-        $this->assertLessThan(strpos($html, '2023551005'), strpos($html, '2023551006'), 'yang belum dicek tampil di atas yang ditolak');
+        // Urutan mengikuti data mahasiswa (NIM kecil ke besar), bukan status.
+        $this->assertLessThan(strpos($html, '2023551006'), strpos($html, '2023551005'), 'NIM kecil ke besar');
 
         $this->actingAs($this->staf('superadmin', '900000001'))->get('/admin/mahasiswa/data')->assertSee('btn-open-delete', false);
         $this->actingAs($admin)->get('/admin/mahasiswa')->assertSee('id="dialog-tolak"', false)

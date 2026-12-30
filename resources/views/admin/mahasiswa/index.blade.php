@@ -3,6 +3,11 @@
 @section('isi')
 @php($superadmin = auth()->user()->hasRole('superadmin'))
 <h1>Mahasiswa</h1>
+{{-- Untuk semua panitia: rekap jumlah terverifikasi per hari selama masa registrasi. --}}
+<div class="ekspor-harian">
+    <a class="btn garis" href="{{ url('admin/mahasiswa/ekspor-harian') }}">Ekspor rekap verifikasi harian (Excel)</a>
+    <span class="hint">Jumlah pendaftar yang diverifikasi tiap hari, 31 Desember sampai 4 Januari, beserta rinciannya.</span>
+</div>
 @if ($superadmin)
 {{-- Otoritas superadmin: verifikasi tanpa bergantung pada admin, dan unduh daftar pemilih. --}}
 <section class="alat-superadmin" aria-label="Alat superadmin">

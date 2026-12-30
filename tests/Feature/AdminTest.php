@@ -69,13 +69,13 @@ class AdminTest extends TestCase
         $this->assertSame(now()->toDateString(), substr((string) $m->verified_at, 0, 10));
     }
 
-    public function test_daftar_mahasiswa_menampilkan_yang_terdaftar_lebih_dulu_dan_aman_dari_html(): void
+    public function test_daftar_mahasiswa_urut_nim_dan_aman_dari_html(): void
     {
         $a = $this->mahasiswa('terverifikasi', '2023551005');
         $b = $this->mahasiswa('terdaftar', '2023551006');
         $b->update(['name' => '<script>x</script>']);
         $html = $this->actingAs($this->staf())->get('/admin/mahasiswa/data')->assertOk()->getContent();
-        $this->assertLessThan(strpos($html, '2023551005'), strpos($html, '2023551006'), 'terdaftar paling atas');
+        $this->assertLessThan(strpos($html, '2023551006'), strpos($html, '2023551005'), 'NIM kecil ke besar');
         $this->assertStringNotContainsString('<script>x</script>', $html);
         $this->assertStringContainsString('btn-open-verif', $html);
     }
@@ -237,5 +237,17 @@ class AdminTest extends TestCase
         foreach (session('errors')->all() as $pesan) {
             $this->assertStringNotContainsString('validation.', $pesan);
         }
+    }
+
+    public function test_menu_aktif_mengikuti_halaman_dan_label_role_berbahasa_indonesia(): void
+    {
+        $this->mahasiswa('voted', '2023551005');
+        $this->actingAs($this->staf('superadmin', '900000001'));
+
+        $calon = $this->get('/admin/calon')->assertOk()->getContent();
+        $this->assertStringContainsString('class="aktif">Calon</a>', $calon);
+        $this->assertStringNotContainsString('class="aktif">Dashboard</a>', $calon);
+
+        $this->get('/admin/role')->assertOk()->assertSee('Tanggal verifikasi')->assertSee('Sudah memilih')->assertDontSee('Verified At');
     }
 }

@@ -3,11 +3,11 @@
 @section('isi')
 <h1>Role user</h1>
 <table class="tabel">
-    <thead><tr><th>Nama</th><th>NIM</th><th>Status</th><th>Verified At</th><th>Role</th></tr></thead>
+    <thead><tr><th>Nama</th><th>NIM</th><th>Status</th><th>Tanggal verifikasi</th><th>Role</th></tr></thead>
     <tbody>
     @foreach ($mahasiswa as $item)
         <tr>
-            <td>{{ $item->name }}</td><td>{{ $item->nim }}</td><td>{{ $item->status }}</td><td>{{ $item->verified_at }}</td>
+            <td>{{ $item->name }}</td><td>{{ $item->nim }}</td><td>{{ ['terdaftar' => 'Terdaftar', 'terverifikasi' => 'Terverifikasi', 'voted' => 'Sudah memilih'][$item->status] ?? ($item->status ?: '-') }}</td><td>{{ $item->verified_at ?: '-' }}</td>
             <td>
                 <select name="role_id" class="roleSelect" data-id="{{ $item->model_id }}" aria-label="Role {{ $item->nim }}">
                     @foreach ($role as $r)
