@@ -45,6 +45,7 @@ class RegisterController extends Controller
                 'file_url.mimes' => 'Format file tidak didukung, silahkan masukan format gambar: jpeg, jpg, atau png',
                 'file_url.max' => 'Ukuran file tidak boleh lebih dari 2Mb',
                 'file_url.required' => 'Foto tidak boleh kosong',
+                'file_url.uploaded' => 'Foto KTM gagal diunggah. Ukurannya maksimal 2 MB: foto ulang KTM, atau kirim tangkapan layarnya.',
             ]
         );
 
@@ -74,6 +75,7 @@ class RegisterController extends Controller
                 'file_url.mimes' => 'Format file tidak didukung, silahkan masukan format gambar: jpeg, jpg, atau png',
                 'file_url.max' => 'Ukuran file tidak boleh lebih dari 2Mb',
                 'file_url.required' => 'Foto tidak boleh kosong',
+                'file_url.uploaded' => 'Foto KTM gagal diunggah. Ukurannya maksimal 2 MB: foto ulang KTM, atau kirim tangkapan layarnya.',
                 'register_nim.required' => 'NIM tidak boleh kosong',
                 'register_nim.digits_between' => 'NIM harus 10 sampai 12 angka',
                 'register_password.required' => 'Password tidak boleh kosong',

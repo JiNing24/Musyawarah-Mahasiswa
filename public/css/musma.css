@@ -455,3 +455,8 @@ dialog.dialog-impor { width: min(36rem, calc(100% - 24px)); }
     .tabel tr.grup-prodi b { display: block; font-size: 1.05rem; margin: 0; }
 }
 .alat-superadmin .hint, .ekspor-harian .hint { max-width: none; }
+
+/* Keterangan pengecilan foto KTM otomatis */
+.info-foto { display: block; margin-top: .35rem; font-size: .8rem; color: #1e7b34; }
+.info-foto:empty { display: none; }
+.info-foto.galat { color: var(--merah-tua); font-weight: 600; }

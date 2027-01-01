@@ -104,6 +104,57 @@
         kotak.querySelector('button').addEventListener('click', function () { file.value = ''; kotak.hidden = true; });
     }
 
+    // Foto KTM dari kamera HP sering 3-8 MB, padahal batas unggah 2 MB. Foto besar dikecilkan otomatis
+    // (sisi terpanjang maks. 1800 px, JPEG) sebelum dikirim; tulisan di KTM tetap terbaca.
+    var BATAS = 2 * 1024 * 1024, AMAN = 1.5 * 1024 * 1024;
+    function ukuran(b) { return b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.round(b / 1024) + ' KB'; }
+    function jadiBlob(kanvas, mutu) { return new Promise(function (ok) { kanvas.toBlob(ok, 'image/jpeg', mutu); }); }
+    function kecilkanFoto(f) {
+        return new Promise(function (ok, gagal) {
+            var img = new Image(), alamat = URL.createObjectURL(f);
+            img.onload = function () {
+                URL.revokeObjectURL(alamat);
+                var coba = [[1800, 0.85], [1600, 0.78], [1280, 0.72]], i = 0;
+                (function lanjut() {
+                    var sisi = coba[i][0], skala = Math.min(1, sisi / Math.max(img.naturalWidth, img.naturalHeight));
+                    var k = document.createElement('canvas');
+                    k.width = Math.round(img.naturalWidth * skala); k.height = Math.round(img.naturalHeight * skala);
+                    var c = k.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, k.width, k.height); c.drawImage(img, 0, 0, k.width, k.height);
+                    jadiBlob(k, coba[i][1]).then(function (b) {
+                        if (b && (b.size <= AMAN || i === coba.length - 1)) { ok(b); } else { i++; lanjut(); }
+                    });
+                })();
+            };
+            img.onerror = function () { URL.revokeObjectURL(alamat); gagal(new Error('Foto tidak bisa dibaca.')); };
+            img.src = alamat;
+        });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('input[type=file][data-kecilkan]'), function (inp) {
+        var form = inp.form, tombol = form ? form.querySelectorAll('button[type=submit], button:not([type])') : [];
+        var info = document.createElement('small'); info.className = 'info-foto'; info.setAttribute('aria-live', 'polite');
+        inp.insertAdjacentElement('afterend', info);
+        function sibuk(ya) { Array.prototype.forEach.call(tombol, function (b) { b.disabled = ya; }); }
+        inp.addEventListener('change', function () {
+            var f = inp.files && inp.files[0];
+            info.textContent = ''; info.classList.remove('galat');
+            if (!f || !/^image\/(jpeg|png)$/.test(f.type) || f.size <= AMAN) { return; }
+            if (typeof DataTransfer === 'undefined' || !window.HTMLCanvasElement) {
+                if (f.size > BATAS) { info.textContent = 'Foto terlalu besar (' + ukuran(f.size) + '). Maksimal 2 MB: foto ulang KTM atau kirim tangkapan layarnya.'; info.classList.add('galat'); inp.value = ''; }
+                return;
+            }
+            sibuk(true); info.textContent = 'Mengecilkan foto...';
+            kecilkanFoto(f).then(function (b) {
+                var baru = new File([b], (f.name.replace(/\.[^.]+$/, '') || 'ktm') + '.jpg', { type: 'image/jpeg' });
+                var dt = new DataTransfer(); dt.items.add(baru); inp.files = dt.files;
+                info.textContent = 'Foto dikecilkan otomatis: ' + ukuran(f.size) + ' menjadi ' + ukuran(baru.size) + '.';
+                if (baru.size > BATAS) { info.textContent = 'Foto masih terlalu besar. Coba kirim tangkapan layar KTM.'; info.classList.add('galat'); inp.value = ''; }
+            }).catch(function () {
+                if (f.size > BATAS) { info.textContent = 'Foto terlalu besar (' + ukuran(f.size) + '). Maksimal 2 MB.'; info.classList.add('galat'); inp.value = ''; }
+                else { info.textContent = ''; }
+            }).then(function () { sibuk(false); });
+        });
+    });
+
     // Nama otomatis dari DPT (POST register/fetch, balasan teks).
     var nim = document.querySelector('input[data-nama-url]');
     var nama = document.getElementById('nama-otomatis');

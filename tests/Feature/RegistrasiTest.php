@@ -129,4 +129,20 @@ class RegistrasiTest extends TestCase
         }
         $this->assertSame(0, $tak, 'NIM DPT dengan kode prodi tak dikenal');
     }
+
+    /** Foto dari kamera HP yang melebihi batas PHP gagal terunggah: tampilkan pesan yang jelas, bukan "validation.uploaded". */
+    public function test_foto_gagal_terunggah_karena_terlalu_besar_diberi_pesan_jelas(): void
+    {
+        $gagal = new UploadedFile(UploadedFile::fake()->image('ktm.jpg')->getRealPath(), 'ktm.jpg', 'image/jpeg', UPLOAD_ERR_INI_SIZE, true);
+
+        $this->post('/register', ['register_nim' => '2023551005', 'register_password' => 'rahasia1', 'password_confirmation' => 'rahasia1', 'file_url' => $gagal])
+            ->assertSessionHasErrors(['file_url' => 'Foto KTM gagal diunggah. Ukurannya maksimal 2 MB: foto ulang KTM, atau kirim tangkapan layarnya.']);
+        // Unggahan lain (foto calon, file impor) juga tidak lagi menampilkan kode mentah "validation.uploaded".
+        $this->assertSame('Foto gagal diunggah. Pastikan ukurannya tidak melebihi batas, lalu coba lagi.', __('validation.uploaded', ['attribute' => 'Foto']));
+    }
+
+    public function test_form_daftar_mengecilkan_foto_otomatis(): void
+    {
+        $this->get('/register')->assertSee('data-kecilkan', false);
+    }
 }

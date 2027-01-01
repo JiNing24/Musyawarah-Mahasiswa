@@ -54,7 +54,7 @@
                         @csrf
                         @error('file_url')<p class="galat-isian" role="alert">{{ $message }}</p>@enderror
                         <label>Scan KTM/KRM/UKT <small>(Maks 2MB; JPG, PNG)</small>
-                            <input type="file" name="file_url" accept="image/jpeg,image/png,image/gif" required>
+                            <input type="file" name="file_url" accept="image/jpeg,image/png,image/gif" data-kecilkan required>
                         </label>
                         <div class="aksi aksi-form"><button type="submit">Kirim ulang dokumen</button></div>
                     </form>

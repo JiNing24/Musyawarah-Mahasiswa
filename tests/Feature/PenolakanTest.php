@@ -150,4 +150,14 @@ class PenolakanTest extends TestCase
         $this->assertSame('terverifikasi', $m->status);
         $this->assertNull($m->alasan_tolak);
     }
+
+    public function test_unggah_ulang_foto_gagal_terunggah_diberi_pesan_jelas(): void
+    {
+        $u = $this->mahasiswa('terdaftar', '2023551005');
+        Mahasiswa::where('user_id', $u->id)->update(['alasan_tolak' => 'Foto buram atau tidak terbaca', 'ditolak_at' => now()]);
+        $gagal = new UploadedFile(UploadedFile::fake()->image('ktm.jpg')->getRealPath(), 'ktm.jpg', 'image/jpeg', UPLOAD_ERR_INI_SIZE, true);
+
+        $this->actingAs($u)->post('/unggah-ulang', ['file_url' => $gagal])
+            ->assertSessionHasErrors(['file_url' => 'Foto KTM gagal diunggah. Ukurannya maksimal 2 MB: foto ulang KTM, atau kirim tangkapan layarnya.']);
+    }
 }

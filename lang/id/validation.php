@@ -10,6 +10,7 @@ return [
     'email' => ':attribute harus berupa email yang valid.',
     'exists' => ':attribute tidak ditemukan.',
     'file' => ':attribute harus berupa berkas.',
+    'uploaded' => ':attribute gagal diunggah. Pastikan ukurannya tidak melebihi batas, lalu coba lagi.',
     'image' => ':attribute harus berupa gambar.',
     'in' => ':attribute yang dipilih tidak valid.',
     'integer' => ':attribute harus berupa angka bulat.',
