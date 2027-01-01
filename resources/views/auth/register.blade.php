@@ -7,7 +7,7 @@
 @section('isi')
     <h1>Buat Akun Baru</h1>
     <div class="s">Lengkapi data diri Anda untuk validasi</div>
-    <form action="{{ route('register.create') }}" method="post" enctype="multipart/form-data" class="form">
+    <form action="{{ route('register.create') }}" method="post" enctype="multipart/form-data" class="form" data-kirim-sekali>
         @csrf
         <div class="dua">
             <label>NIM <input name="register_nim" value="{{ old('register_nim') }}" inputmode="numeric" maxlength="12" autocomplete="username" data-nama-url="{{ route('autocomplete.fetch') }}" required></label>

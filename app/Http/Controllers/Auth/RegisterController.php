@@ -23,7 +23,8 @@ class RegisterController extends Controller
     /** Mengisi kolom Nama: teks biasa, sama seperti repo. */
     public function fetchByNIM(Request $request)
     {
-        $query = $request->get('query');
+        // Spasi/tanda yang ikut tertempel (mis. "2605 3121 1006") dibuang; yang dicari hanya angkanya.
+        $query = preg_replace('/\D/', '', (string) $request->get('query'));
         if ($query) {
             $user = User::where('nim', $query)->select('nim', 'name')->first();
 
@@ -64,6 +65,9 @@ class RegisterController extends Controller
 
     public function create(Request $request)
     {
+        // NIM yang diketik/ditempel dengan spasi atau tanda tetap diterima: hanya angkanya yang dipakai.
+        $request->merge(['register_nim' => preg_replace('/\D/', '', (string) $request->input('register_nim'))]);
+
         $request->validate(
             [
                 'register_nim' => 'required|digits_between:10,12',

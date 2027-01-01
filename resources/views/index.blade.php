@@ -50,7 +50,7 @@
             @elseif ($mahasiswa->ditolak)
                 <div class="notif tolak" role="alert"><span class="titik">&#9679;</span>Pendaftaran Anda ditolak panitia.
                     <small>Alasan: <b>{{ $mahasiswa->alasan_tolak }}</b>. Unggah ulang foto KTM/KRM/UKT yang jelas di bawah ini, lalu tunggu verifikasi.</small>
-                    <form action="{{ url('unggah-ulang') }}" method="post" enctype="multipart/form-data" class="form">
+                    <form action="{{ url('unggah-ulang') }}" method="post" enctype="multipart/form-data" class="form" data-kirim-sekali>
                         @csrf
                         @error('file_url')<p class="galat-isian" role="alert">{{ $message }}</p>@enderror
                         <label>Scan KTM/KRM/UKT <small>(Maks 2MB; JPG, PNG)</small>

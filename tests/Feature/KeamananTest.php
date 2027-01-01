@@ -73,10 +73,10 @@ class KeamananTest extends TestCase
 
     public function test_cek_nama_dpt_dibatasi_agar_tidak_bisa_dienumerasi(): void
     {
-        for ($i = 0; $i < 60; $i++) {
-            $this->post('/register/fetch', ['query' => '20235510'.str_pad((string) $i, 2, '0', STR_PAD_LEFT)])->assertOk();
+        for ($i = 0; $i < 180; $i++) {
+            $this->post('/register/fetch', ['query' => '2023551'.str_pad((string) $i, 3, '0', STR_PAD_LEFT)])->assertOk();
         }
-        $this->post('/register/fetch', ['query' => '2023551099'])->assertStatus(429);
+        $this->post('/register/fetch', ['query' => '2023551999'])->assertStatus(429);
     }
 
     public function test_tebak_sandi_banyak_nim_dari_satu_ip_dikunci(): void

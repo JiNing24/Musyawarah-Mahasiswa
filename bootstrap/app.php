@@ -18,5 +18,19 @@ return Application::configure(basePath: dirname(__DIR__))
         }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // Halaman dibuka terlalu lama (sesi/token habis) lalu formulir dikirim: kembali ke formulir yang sama
+        // dengan isian yang tadi (kecuali password dan foto) dan pesan yang jelas, bukan halaman "419".
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, \Illuminate\Http\Request $request) {
+            if ($e->getStatusCode() !== 419 || $request->ajax() || $request->expectsJson() || ! $request->hasSession()) {
+                return null;
+            }
+
+            return redirect()->back()
+                ->withInput(array_filter(
+                    $request->except(['_token', 'file_url']),
+                    fn ($k) => ! str_contains($k, 'password') && ! str_contains($k, 'sandi'),
+                    ARRAY_FILTER_USE_KEY
+                ))
+                ->withErrors(['sesi' => 'Halaman terlalu lama dibuka sehingga sesinya habis. Periksa isian Anda, lalu kirim sekali lagi.']);
+        });
     })->create();

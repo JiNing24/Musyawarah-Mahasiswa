@@ -156,21 +156,56 @@
     });
 
     // Nama otomatis dari DPT (POST register/fetch, balasan teks).
+    // Sinyal lambat: tiap ketikan memicu pengecekan, dan balasan bisa datang tidak berurutan. Hanya balasan
+    // untuk NIM yang terakhir diketik yang dipakai, supaya balasan lama (mis. 10 digit pertama dari NIM
+    // 12 digit: "tidak ditemukan") tidak menimpa hasil yang benar. Bila koneksi putus, dicoba ulang sekali.
     var nim = document.querySelector('input[data-nama-url]');
     var nama = document.getElementById('nama-otomatis');
     if (nim && nama) {
-        var tunggu = null;
-        nim.addEventListener('input', function () {
+        var tunggu = null, urutanCek = 0, hasilCek = {}, petunjuk = nama.placeholder;
+        var tampilNama = function (teks, ket) { nama.value = teks; nama.placeholder = ket || petunjuk; };
+        var cekNama = function (ulang) {
             clearTimeout(tunggu);
-            var v = nim.value.replace(/\D/g, '');
-            if (v.length < 10) { nama.value = ''; return; }
+            var v = nim.value.replace(/\D/g, ''), ke = ++urutanCek;
+            if (v.length < 10 || v.length > 12) { tampilNama(''); return; }
+            if (hasilCek[v]) { tampilNama(hasilCek[v]); return; }
+            tampilNama('', 'Mengecek NIM...');
             tunggu = setTimeout(function () {
                 kirimPost(nim.dataset.namaUrl, { query: v }).then(bacaTeks)
-                    .then(function (t) { nama.value = t; })
-                    .catch(function (e) { nama.value = ''; nama.placeholder = e.message; });
-            }, 300);
-        });
+                    .then(function (t) { if (ke !== urutanCek) { return; } hasilCek[v] = t; tampilNama(t); })
+                    .catch(function (e) {
+                        if (ke !== urutanCek) { return; }
+                        // fetch yang gagal karena jaringan -> TypeError; balasan server yang gagal -> Error berpesan.
+                        if (e instanceof TypeError) {
+                            if (!ulang) { cekNama(true); return; }
+                            tampilNama('', 'Koneksi lambat, nama belum bisa dicek. Pendaftaran tetap bisa dikirim.');
+                            return;
+                        }
+                        tampilNama('', e.message);
+                    });
+            }, ulang ? 1500 : 350);
+        };
+        nim.addEventListener('input', function () { cekNama(false); });
+        nim.addEventListener('change', function () { cekNama(false); });
+        // Kembali ke formulir setelah ada pesan kesalahan: NIM masih terisi, nama dicek lagi.
+        if (nim.value) { cekNama(false); }
     }
+
+    // Formulir berfoto dikirim sekali saja: di sinyal lambat, tombol yang ditekan dua kali membuat
+    // pendaftaran kedua dibalas "NIM telah terdaftar" padahal yang pertama berhasil.
+    Array.prototype.forEach.call(document.querySelectorAll('form[data-kirim-sekali]'), function (f) {
+        var tombol = f.querySelectorAll('button[type=submit], button:not([type])');
+        f.addEventListener('submit', function (ev) {
+            if (f.dataset.terkirim) { ev.preventDefault(); return; }
+            f.dataset.terkirim = '1';
+            Array.prototype.forEach.call(tombol, function (b) { b.dataset.teks = b.textContent; b.textContent = 'Mengirim...'; b.disabled = true; });
+        });
+        // Tombol "kembali" di browser memulihkan halaman dari cache: aktifkan lagi tombolnya.
+        window.addEventListener('pageshow', function () {
+            delete f.dataset.terkirim;
+            Array.prototype.forEach.call(tombol, function (b) { if (b.dataset.teks) { b.textContent = b.dataset.teks; } b.disabled = false; });
+        });
+    });
 
     // Formulir calon: cari nama berdasarkan NIM.
     var cari = document.getElementById('nim');
